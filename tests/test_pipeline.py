@@ -29,6 +29,21 @@ def test_transcript_orders_turns_and_joins_punctuation():
     assert m.transcript().splitlines()[4].startswith("[00:19] D: I'll check the price")
 
 
+def test_backchannel_does_not_split_sentence_and_punctuation_stays_attached(tmp_path):
+    words, abss = tmp_path / "words", tmp_path / "abstractive"
+    words.mkdir(); abss.mkdir()
+    ns = 'xmlns:nite="http://nite.sourceforge.net/"'
+    def w(spk, items):
+        body = "".join(f'<w starttime="{t}" endtime="{t}"{" punc=\'true\'" if p else ""}>{x}</w>' for t, x, p in items)
+        (words / f"X1.{spk}.words.xml").write_text(f"<nite:root {ns}>{body}</nite:root>")
+    # B speaks one sentence; D says "Mm-hmm" in the middle; B's full stop comes slightly late.
+    w("B", [(1.0, "Do", 0), (1.3, "you", 0), (1.6, "agree", 0), (1.9, "?", 1)])
+    w("D", [(1.4, "Mm-hmm", 0), (1.5, ".", 1)])
+    (abss / "X1.abssumm.xml").write_text(f"<nite:root {ns}><decisions/></nite:root>")
+    turns = load_meeting(tmp_path, "X1").turns
+    assert [(t.speaker, t.text) for t in turns] == [("B", "Do you agree?"), ("D", "Mm-hmm.")]
+
+
 def test_reference_maps_sections_to_categories():
     ref = load_meeting(AMI, "TS9001a").reference
     assert len(ref["decisions"]) == len(ref["action_items"]) == len(ref["open_points"]) == 1

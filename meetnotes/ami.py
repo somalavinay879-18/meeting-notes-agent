@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 NITE = "{http://nite.sourceforge.net/}"
-TURN_GAP_SECONDS = 1.5
+TURN_GAP_SECONDS = 2.0  # a longer pause by the same speaker starts a new segment
 
 
 @dataclass
@@ -61,28 +61,50 @@ def _join(tokens: list[tuple[str, bool]]) -> str:
     return text
 
 
-def load_transcript(ami_dir: str | Path, meeting_id: str) -> list[Turn]:
-    ami_dir = Path(ami_dir)
-    words = []  # (start, speaker, token, punc)
-    for f in sorted((ami_dir / "words").glob(f"{meeting_id}.*.words.xml")):
-        speaker = f.name.split(".")[1]
-        words += [(st, speaker, tok, p) for st, tok, p in _read_words(f)]
-    words.sort(key=lambda w: w[0])
+def _speaker_segments(words: list[tuple[float, str, bool]], speaker: str) -> list[Turn]:
+    """One speaker's words -> segments, split where that speaker pauses.
 
-    turns: list[Turn] = []
+    Punctuation is attached to the word before it, so it never becomes its own line.
+    """
+    segments: list[Turn] = []
     cur: list[tuple[str, bool]] = []
-    cur_speaker, cur_start, last = None, 0.0, 0.0
-    for start, speaker, tok, punc in words:
-        new_turn = speaker != cur_speaker or start - last > TURN_GAP_SECONDS
-        if new_turn and cur:
-            turns.append(Turn(cur_speaker, cur_start, _join(cur)))
+    seg_start, last = 0.0, None
+    for start, tok, punc in words:
+        if punc:
+            if cur:
+                cur.append((tok, True))
+            continue
+        if cur and last is not None and start - last > TURN_GAP_SECONDS:
+            segments.append(Turn(speaker, seg_start, _join(cur)))
             cur = []
         if not cur:
-            cur_speaker, cur_start = speaker, start
-        cur.append((tok, punc))
+            seg_start = start
+        cur.append((tok, False))
         last = start
     if cur:
-        turns.append(Turn(cur_speaker, cur_start, _join(cur)))
+        segments.append(Turn(speaker, seg_start, _join(cur)))
+    return segments
+
+
+def load_transcript(ami_dir: str | Path, meeting_id: str) -> list[Turn]:
+    """Build each speaker's segments first, then interleave them by start time.
+
+    Doing it per speaker keeps a sentence together when someone else says
+    "mm-hmm" in the middle of it. Consecutive segments by the same speaker merge.
+    """
+    ami_dir = Path(ami_dir)
+    segments: list[Turn] = []
+    for f in sorted((ami_dir / "words").glob(f"{meeting_id}.*.words.xml")):
+        speaker = f.name.split(".")[1]
+        segments += _speaker_segments(sorted(_read_words(f), key=lambda w: w[0]), speaker)
+    segments.sort(key=lambda t: t.start)
+
+    turns: list[Turn] = []
+    for seg in segments:
+        if turns and turns[-1].speaker == seg.speaker:
+            turns[-1].text += " " + seg.text
+        else:
+            turns.append(seg)
     return turns
 
 
