@@ -66,7 +66,12 @@ def write(client, transcript: str, outline: list[str], memory: Memory | None = N
     raise ValueError(f"model did not return valid JSON: {last_error}")
 
 
-def generate_notes(client, transcript: str, memory: Memory | None = None, abstain: bool = False) -> Notes:
+def generate_notes(client, transcript: str, memory: Memory | None = None, abstain: bool = False,
+                   log=lambda msg: None) -> Notes:
+    log("  1/3 planning the outline...")
     outline = plan(client, transcript)
-    notes = check_notes(write(client, transcript, outline, memory), transcript)
+    log(f"  2/3 writing the notes ({len(outline)} topics)...")
+    notes = write(client, transcript, outline, memory)
+    log("  3/3 checking quotes against the transcript")
+    notes = check_notes(notes, transcript)
     return drop_ungrounded(notes) if abstain else notes

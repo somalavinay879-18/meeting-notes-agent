@@ -32,7 +32,9 @@ def make_client(args):
 
 def run_one(client, meeting, matcher, memory=None, abstain=False):
     before = len(client.calls)
-    notes = generate_notes(client, meeting.transcript(), memory, abstain=abstain)
+    print(f"{meeting.meeting_id}: {len(meeting.turns)} turns", flush=True)
+    notes = generate_notes(client, meeting.transcript(), memory, abstain=abstain,
+                           log=lambda msg: print(msg, flush=True))
     calls = client.calls[before:]
     row = {"meeting": meeting.meeting_id, **score(notes, meeting.reference, matcher)}
     row["seconds"] = round(sum(c["seconds"] for c in calls), 1)
