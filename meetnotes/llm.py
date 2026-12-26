@@ -16,13 +16,21 @@ class OllamaClient:
         self.timeout = timeout
         self.calls: list[dict] = []  # latency and token counts per call, for the report
 
-    def chat(self, system: str, user: str) -> str:
+    def chat(self, system: str, user: str, retries: int = 2) -> str:
         t0 = time.time()
-        r = requests.post(f"{self.host}/api/chat", timeout=self.timeout, json={
+        payload = {
             "model": self.model, "stream": False, "format": "json", "options": self.options,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-        })
-        r.raise_for_status()
+        }
+        for attempt in range(retries + 1):
+            r = requests.post(f"{self.host}/api/chat", timeout=self.timeout, json=payload)
+            if r.ok:
+                break
+            if r.status_code == 404:
+                raise RuntimeError(f"Ollama has no model '{self.model}'. Run: ollama pull {self.model}")
+            if attempt == retries:
+                raise RuntimeError(f"Ollama error {r.status_code}: {r.text[:300]}")
+            time.sleep(5)  # the server often recovers after unloading/reloading the model
         data = r.json()
         self.calls.append({
             "seconds": round(time.time() - t0, 2),

@@ -43,7 +43,34 @@ def run_one(client, meeting, matcher, memory=None, abstain=False):
     return notes, row
 
 
+def select_meetings(args) -> list:
+    """Load the first n meetings, leaving out transcripts longer than --max-chars."""
+    out, skipped = [], []
+    for mid in list_meetings(Path(args.ami)):
+        if len(out) == args.n:
+            break
+        m = load_meeting(Path(args.ami), mid)
+        if args.max_chars and len(m.transcript()) > args.max_chars:
+            skipped.append(f"{mid} ({len(m.transcript()):,} chars)")
+            continue
+        out.append(m)
+    if skipped:
+        print("Left out as too long for --max-chars:", ", ".join(skipped))
+    return out
+
+
+def safe_run(client, meeting, matcher, memory=None, abstain=False):
+    """run_one, but a failed meeting is reported and skipped instead of ending the run."""
+    try:
+        return run_one(client, meeting, matcher, memory, abstain)
+    except Exception as e:  # model or server error on one meeting
+        print(f"{meeting.meeting_id}: FAILED, skipped ({e})", flush=True)
+        return None, None
+
+
 def write_csv(rows, path: Path):
+    if not rows:
+        raise SystemExit("No meeting finished, so there are no results to write.")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -61,11 +88,12 @@ def summarise(rows, keys=("precision", "recall", "f1", "edits", "grounded_rate",
 
 def cmd_eval(args):
     client, matcher = make_client(args), Matcher(args.match)
-    meetings = list_meetings(Path(args.ami))[: args.n]
     rows, out = [], Path(args.out)
-    for mid in meetings:
-        meeting = load_meeting(Path(args.ami), mid)
-        notes, row = run_one(client, meeting, matcher, abstain=args.abstain)
+    for meeting in select_meetings(args):
+        mid = meeting.meeting_id
+        notes, row = safe_run(client, meeting, matcher, abstain=args.abstain)
+        if row is None:
+            continue
         rows.append(row)
         (out / "notes").mkdir(parents=True, exist_ok=True)
         (out / "notes" / f"{mid}.json").write_text(json.dumps(notes.to_dict(), indent=2), encoding="utf-8")
@@ -79,13 +107,15 @@ def cmd_eval(args):
 
 def cmd_curve(args):
     matcher = Matcher(args.match)
-    meetings = [load_meeting(Path(args.ami), m) for m in list_meetings(Path(args.ami))[: args.n]]
+    meetings = select_meetings(args)
     rows = []
     for mode in ("without_memory", "with_memory"):
         client = make_client(args)
         memory = Memory() if mode == "with_memory" else None
         for step, meeting in enumerate(meetings, start=1):
-            notes, row = run_one(client, meeting, matcher, memory)
+            notes, row = safe_run(client, meeting, matcher, memory)
+            if row is None:
+                continue
             rows.append({"mode": mode, "step": step, **row})
             print(f"{mode:15s} {step:2d} {meeting.meeting_id}: edits {row['edits']}  F1 {row['f1']:.2f}")
             if memory is not None:  # simulated user correction: the human summary
@@ -131,6 +161,8 @@ def main(argv=None):
         s.add_argument("--match", choices=["token", "embed"], default="token")
         s.add_argument("--out", default="results")
         s.add_argument("--mock", action="store_true", help="no model; tests the pipeline")
+        s.add_argument("--max-chars", type=int, default=40000,
+                       help="leave out longer transcripts (0 = keep all); long ones can exhaust memory on a laptop")
         if name == "eval":
             s.add_argument("--abstain", action="store_true", help="drop items without a found quote")
     args = p.parse_args(argv)

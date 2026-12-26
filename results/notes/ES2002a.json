@@ -1,0 +1,58 @@
+{
+  "outline": [
+    "Introductions",
+    "Project Overview",
+    "Brainstorming Favorite Animals",
+    "Finance Discussion",
+    "International Considerations",
+    "Design Aims"
+  ],
+  "decisions": [
+    {
+      "text": "The remote control will have a unique selling point.",
+      "quote": "I think one factor would be production cost. Because there's a cap there, so um depends on how much you can cram into that price. Um. I think that that's the main factor.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The industrial designer will work on the actual working design of the remote control.",
+      "quote": "you're gonna be working on you know the actual working design of it so y you know what you're doing there.",
+      "owner": "D",
+      "due": "Next meeting",
+      "grounded": true
+    },
+    {
+      "text": "The user interface will focus on technical functions and requirements.",
+      "quote": "for user interface, technical functions, I guess that's you know like what we've been talking about, what it'll actually do.",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The marketing executive will think about what requirements the remote control has to fulfill.",
+      "quote": "and uh marketing executive, you'll be just thinking about what it actually what, you know, what requirements it has to has to fulfil and you'll all get instructions emailed to you, I guess.",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "The design may include functionalities beyond the television.",
+      "quote": "are we at ma right now on the assumption that our television remote control may have features which go beyond the television? Or are we keeping sort of like a a design commitment to television features? I I don't know.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "More background information on the cost of production and retail price comparison is needed.",
+      "quote": "That would be useful, though, wouldn't it, if you knew like what your money would get you now.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

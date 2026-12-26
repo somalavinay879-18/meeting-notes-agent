@@ -126,3 +126,24 @@ def test_cli_curve_writes_results(tmp_path):
     summary = json.loads((tmp_path / "curve_summary.json").read_text())
     assert set(summary) == {"without_memory", "with_memory"}
     assert (tmp_path / "curve.csv").read_text().count("\n") == 5  # header + 2 meetings x 2 modes
+
+
+def test_failed_meeting_is_skipped_not_fatal(tmp_path, monkeypatch):
+    import meetnotes.run as run
+
+    class Flaky(MockClient):
+        def chat(self, system, user):
+            if "TS9001a" in user or "battery" in user:
+                raise RuntimeError("Ollama error 500")
+            return super().chat(system, user)
+
+    monkeypatch.setattr(run, "make_client", lambda args: Flaky())
+    main(["eval", "--ami", str(AMI), "--out", str(tmp_path)])
+    rows = (tmp_path / "eval.csv").read_text().splitlines()
+    assert len(rows) == 2 and rows[1].startswith("TS9001b")  # first meeting failed, second still ran
+
+
+def test_max_chars_leaves_out_long_meetings(tmp_path, capsys):
+    main(["eval", "--ami", str(AMI), "--mock", "--max-chars", "400", "--out", str(tmp_path)])
+    assert "Left out as too long for --max-chars: TS9001a" in capsys.readouterr().out
+    assert (tmp_path / "eval.csv").read_text().count("TS9001b") == 1

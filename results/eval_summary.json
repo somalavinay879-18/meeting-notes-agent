@@ -1,0 +1,12 @@
+{
+  "model": "qwen2.5:7b",
+  "match": "token",
+  "abstain": false,
+  "meetings": 2,
+  "precision": 0.472,
+  "recall": 0.34,
+  "f1": 0.391,
+  "edits": 12,
+  "grounded_rate": 1.0,
+  "seconds": 101.6
+}
