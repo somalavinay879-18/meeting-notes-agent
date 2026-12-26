@@ -19,6 +19,7 @@ AMI = Path(__file__).parent / "fixtures" / "ami"
 
 def test_lists_only_meetings_with_summary():
     assert list_meetings(AMI) == ["TS9001a", "TS9001b"]
+    assert list_meetings(str(AMI)) == ["TS9001a", "TS9001b"]  # plain string path works too
 
 
 def test_transcript_orders_turns_and_joins_punctuation():

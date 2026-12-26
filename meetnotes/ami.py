@@ -61,7 +61,8 @@ def _join(tokens: list[tuple[str, bool]]) -> str:
     return text
 
 
-def load_transcript(ami_dir: Path, meeting_id: str) -> list[Turn]:
+def load_transcript(ami_dir: str | Path, meeting_id: str) -> list[Turn]:
+    ami_dir = Path(ami_dir)
     words = []  # (start, speaker, token, punc)
     for f in sorted((ami_dir / "words").glob(f"{meeting_id}.*.words.xml")):
         speaker = f.name.split(".")[1]
@@ -85,8 +86,9 @@ def load_transcript(ami_dir: Path, meeting_id: str) -> list[Turn]:
     return turns
 
 
-def load_reference(ami_dir: Path, meeting_id: str) -> dict[str, list[str]]:
+def load_reference(ami_dir: str | Path, meeting_id: str) -> dict[str, list[str]]:
     """Human summary sections mapped to our note categories."""
+    ami_dir = Path(ami_dir)
     root = ET.parse(ami_dir / "abstractive" / f"{meeting_id}.abssumm.xml").getroot()
     section_map = {"decisions": "decisions", "actions": "action_items", "problems": "open_points"}
     ref = {v: [] for v in section_map.values()}
@@ -100,10 +102,11 @@ def load_reference(ami_dir: Path, meeting_id: str) -> dict[str, list[str]]:
     return ref
 
 
-def list_meetings(ami_dir: Path) -> list[str]:
+def list_meetings(ami_dir: str | Path) -> list[str]:
+    ami_dir = Path(ami_dir)
     return sorted(p.name.split(".")[0] for p in (ami_dir / "abstractive").glob("*.abssumm.xml"))
 
 
-def load_meeting(ami_dir: Path, meeting_id: str) -> Meeting:
+def load_meeting(ami_dir: str | Path, meeting_id: str) -> Meeting:
     ami_dir = Path(ami_dir)
     return Meeting(meeting_id, load_transcript(ami_dir, meeting_id), load_reference(ami_dir, meeting_id))
