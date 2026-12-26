@@ -119,12 +119,15 @@ def test_memory_reaches_the_prompt_and_persists(tmp_path):
     again = Memory.load(tmp_path / "memory.json")
     block = again.prompt_block()
     assert "Name owners by role" in block and "Rechargeable battery" in block
+    assert "word for word from THIS transcript" in block  # examples never relax the quote rule
 
 
 def test_cli_curve_writes_results(tmp_path):
     main(["curve", "--ami", str(AMI), "--mock", "--out", str(tmp_path)])
     summary = json.loads((tmp_path / "curve_summary.json").read_text())
-    assert set(summary) == {"without_memory", "with_memory"}
+    assert set(summary) == {"without_memory", "with_memory", "meetings_compared"}
+    assert summary["meetings_compared"] == ["TS9001a", "TS9001b"]
+    assert (tmp_path / "curve_notes" / "with_memory" / "TS9001b.json").exists()
     assert (tmp_path / "curve.csv").read_text().count("\n") == 5  # header + 2 meetings x 2 modes
 
 

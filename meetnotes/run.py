@@ -117,12 +117,24 @@ def cmd_curve(args):
             if row is None:
                 continue
             rows.append({"mode": mode, "step": step, **row})
+            notes_dir = Path(args.out) / "curve_notes" / mode
+            notes_dir.mkdir(parents=True, exist_ok=True)
+            (notes_dir / f"{meeting.meeting_id}.json").write_text(
+                json.dumps(notes.to_dict(), indent=2), encoding="utf-8")
             print(f"{mode:15s} {step:2d} {meeting.meeting_id}: edits {row['edits']}  F1 {row['f1']:.2f}")
             if memory is not None:  # simulated user correction: the human summary
                 memory.add_correction(meeting.meeting_id, notes.to_dict(), meeting.reference)
     out = Path(args.out)
     write_csv(rows, out / "curve.csv")
-    summary = {m: summarise([r for r in rows if r["mode"] == m]) for m in ("without_memory", "with_memory")}
+    # Compare only meetings that finished in both runs, so a skipped meeting can't bias the result.
+    done = [{r["meeting"] for r in rows if r["mode"] == m} for m in ("without_memory", "with_memory")]
+    both = done[0] & done[1]
+    dropped = sorted((done[0] | done[1]) - both)
+    if dropped:
+        print("Not in the comparison (finished in only one run):", ", ".join(dropped))
+    summary = {m: summarise([r for r in rows if r["mode"] == m and r["meeting"] in both])
+               for m in ("without_memory", "with_memory")}
+    summary["meetings_compared"] = sorted(both)
     (out / "curve_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
     try:
@@ -138,7 +150,9 @@ def plot_curve(rows, path: Path):
     fig, ax = plt.subplots(figsize=(7, 4))
     for mode, colour, label in (("without_memory", "#9aa0a6", "Without memory"),
                                 ("with_memory", "#1a73e8", "With corrections memory")):
-        pts = [(r["step"], r["edits"]) for r in rows if r["mode"] == mode]
+        both = {r["meeting"] for r in rows if r["mode"] == "without_memory"} & \
+               {r["meeting"] for r in rows if r["mode"] == "with_memory"}
+        pts = [(r["step"], r["edits"]) for r in rows if r["mode"] == mode and r["meeting"] in both]
         ax.plot([p[0] for p in pts], [p[1] for p in pts], marker="o", color=colour, label=label)
     ax.set_xlabel("Meeting number (in order)")
     ax.set_ylabel("Edits needed (items deleted + added)")
