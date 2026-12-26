@@ -1,0 +1,6 @@
+data/
+results-ci/
+__pycache__/
+.pytest_cache/
+.venv/
+*.zip

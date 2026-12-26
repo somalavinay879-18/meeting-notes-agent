@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001a.abssumm" xmlns:nite="http://nite.sourceforge.net/">
+  <abstract><sentence nite:id="TS9001a.s0">Synthetic test meeting about a remote control.</sentence></abstract>
+  <actions>
+    <sentence nite:id="TS9001a.actions0">The Marketing Expert will check the price of the docking station.</sentence>
+  </actions>
+  <decisions>
+    <sentence nite:id="TS9001a.decisions0">The group decided to use a rechargeable battery with a docking station.</sentence>
+  </decisions>
+  <problems>
+    <sentence nite:id="TS9001a.problems0">It is unclear whether the budget of twelve euros allows a docking station.</sentence>
+  </problems>
+</nite:root>

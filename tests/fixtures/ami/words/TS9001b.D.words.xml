@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001b.D.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001b.D.words0" starttime="20.00" endtime="20.25">I'm</w>
+  <w nite:id="TS9001b.D.words1" starttime="20.30" endtime="20.55">not</w>
+  <vocalsound nite:id="TS9001b.D.v1" starttime="20.30" endtime="20.30" type="laugh"/>
+  <w nite:id="TS9001b.D.words2" starttime="20.60" endtime="20.85">sure</w>
+  <w nite:id="TS9001b.D.words3" starttime="20.90" endtime="21.15">the</w>
+  <w nite:id="TS9001b.D.words4" starttime="21.20" endtime="21.45">rubber</w>
+  <w nite:id="TS9001b.D.words5" starttime="21.50" endtime="21.75">feels</w>
+  <w nite:id="TS9001b.D.words6" starttime="21.80" endtime="22.05">good</w>
+  <w nite:id="TS9001b.D.words7" starttime="22.10" endtime="22.35">for</w>
+  <w nite:id="TS9001b.D.words8" starttime="22.40" endtime="22.65">older</w>
+  <w nite:id="TS9001b.D.words9" starttime="22.70" endtime="22.95">users</w>
+  <w nite:id="TS9001b.D.words10" starttime="23.00" endtime="23.25" punc="true">.</w>
+</nite:root>

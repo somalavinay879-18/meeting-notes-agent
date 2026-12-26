@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001b.abssumm" xmlns:nite="http://nite.sourceforge.net/">
+  <abstract><sentence nite:id="TS9001b.s0">Synthetic test meeting about a remote control.</sentence></abstract>
+  <actions>
+    <sentence nite:id="TS9001b.actions0">The User Interface Designer will draw the yellow prototype.</sentence>
+  </actions>
+  <decisions>
+    <sentence nite:id="TS9001b.decisions0">The group agreed on a yellow rubber case for the prototype.</sentence>
+  </decisions>
+  <problems>
+    <sentence nite:id="TS9001b.problems0">Rubber may not feel good for older users.</sentence>
+  </problems>
+</nite:root>

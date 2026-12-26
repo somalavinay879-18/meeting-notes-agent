@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001b.C.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001b.C.words0" starttime="5.00" endtime="5.25">I</w>
+  <w nite:id="TS9001b.C.words1" starttime="5.30" endtime="5.55">would</w>
+  <vocalsound nite:id="TS9001b.C.v1" starttime="5.30" endtime="5.30" type="laugh"/>
+  <w nite:id="TS9001b.C.words2" starttime="5.60" endtime="5.85">like</w>
+  <w nite:id="TS9001b.C.words3" starttime="5.90" endtime="6.15">a</w>
+  <w nite:id="TS9001b.C.words4" starttime="6.20" endtime="6.45">rubber</w>
+  <w nite:id="TS9001b.C.words5" starttime="6.50" endtime="6.75">case</w>
+  <w nite:id="TS9001b.C.words6" starttime="6.80" endtime="7.05">because</w>
+  <w nite:id="TS9001b.C.words7" starttime="7.10" endtime="7.35">it</w>
+  <w nite:id="TS9001b.C.words8" starttime="7.40" endtime="7.65">is</w>
+  <w nite:id="TS9001b.C.words9" starttime="7.70" endtime="7.95">soft</w>
+  <w nite:id="TS9001b.C.words10" starttime="8.00" endtime="8.25">and</w>
+  <w nite:id="TS9001b.C.words11" starttime="8.30" endtime="8.55">does</w>
+  <w nite:id="TS9001b.C.words12" starttime="8.60" endtime="8.85">not</w>
+  <w nite:id="TS9001b.C.words13" starttime="8.90" endtime="9.15">break</w>
+  <w nite:id="TS9001b.C.words14" starttime="9.20" endtime="9.45" punc="true">.</w>
+</nite:root>

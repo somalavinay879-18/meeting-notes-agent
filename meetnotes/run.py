@@ -1,0 +1,139 @@
+"""Command line: evaluate the agent and run the learning-from-corrections experiment.
+
+    python -m meetnotes.run eval  --ami data/ami --n 10
+    python -m meetnotes.run curve --ami data/ami --n 12
+    python -m meetnotes.run curve --ami tests/fixtures/ami --mock   # smoke test, no model
+
+curve runs the same meetings twice, in the same order:
+  without memory: each meeting is written from scratch;
+  with memory:    after each meeting, the human summary is stored as the user's
+                  corrected version and shown to the agent for the next meeting.
+If learning from corrections works, edits per meeting fall faster with memory.
+The corrections are simulated with AMI's human summaries, not live users.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import statistics
+from pathlib import Path
+
+from .agent import generate_notes
+from .ami import list_meetings, load_meeting
+from .evaluate import Matcher, score
+from .llm import MockClient, OllamaClient
+from .memory import Memory
+
+
+def make_client(args):
+    return MockClient() if args.mock else OllamaClient(model=args.model, host=args.host)
+
+
+def run_one(client, meeting, matcher, memory=None, abstain=False):
+    before = len(client.calls)
+    notes = generate_notes(client, meeting.transcript(), memory, abstain=abstain)
+    calls = client.calls[before:]
+    row = {"meeting": meeting.meeting_id, **score(notes, meeting.reference, matcher)}
+    row["seconds"] = round(sum(c["seconds"] for c in calls), 1)
+    row["prompt_tokens"] = sum(c["prompt_tokens"] for c in calls)
+    row["output_tokens"] = sum(c["output_tokens"] for c in calls)
+    return notes, row
+
+
+def write_csv(rows, path: Path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+
+
+def summarise(rows, keys=("precision", "recall", "f1", "edits", "grounded_rate", "seconds")):
+    out = {}
+    for k in keys:
+        vals = [r[k] for r in rows if r.get(k) is not None]
+        out[k] = round(statistics.mean(vals), 3) if vals else None
+    return out
+
+
+def cmd_eval(args):
+    client, matcher = make_client(args), Matcher(args.match)
+    meetings = list_meetings(Path(args.ami))[: args.n]
+    rows, out = [], Path(args.out)
+    for mid in meetings:
+        meeting = load_meeting(Path(args.ami), mid)
+        notes, row = run_one(client, meeting, matcher, abstain=args.abstain)
+        rows.append(row)
+        (out / "notes").mkdir(parents=True, exist_ok=True)
+        (out / "notes" / f"{mid}.json").write_text(json.dumps(notes.to_dict(), indent=2), encoding="utf-8")
+        print(f"{mid}: F1 {row['f1']:.2f}  edits {row['edits']}  grounded {row['grounded_rate']}  {row['seconds']}s")
+    write_csv(rows, out / "eval.csv")
+    summary = {"model": "mock" if args.mock else args.model, "match": args.match,
+               "abstain": args.abstain, "meetings": len(rows), **summarise(rows)}
+    (out / "eval_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+
+
+def cmd_curve(args):
+    matcher = Matcher(args.match)
+    meetings = [load_meeting(Path(args.ami), m) for m in list_meetings(Path(args.ami))[: args.n]]
+    rows = []
+    for mode in ("without_memory", "with_memory"):
+        client = make_client(args)
+        memory = Memory() if mode == "with_memory" else None
+        for step, meeting in enumerate(meetings, start=1):
+            notes, row = run_one(client, meeting, matcher, memory)
+            rows.append({"mode": mode, "step": step, **row})
+            print(f"{mode:15s} {step:2d} {meeting.meeting_id}: edits {row['edits']}  F1 {row['f1']:.2f}")
+            if memory is not None:  # simulated user correction: the human summary
+                memory.add_correction(meeting.meeting_id, notes.to_dict(), meeting.reference)
+    out = Path(args.out)
+    write_csv(rows, out / "curve.csv")
+    summary = {m: summarise([r for r in rows if r["mode"] == m]) for m in ("without_memory", "with_memory")}
+    (out / "curve_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+    try:
+        plot_curve(rows, out / "curve.png")
+    except ImportError:
+        print("matplotlib not installed: skipped curve.png")
+
+
+def plot_curve(rows, path: Path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4))
+    for mode, colour, label in (("without_memory", "#9aa0a6", "Without memory"),
+                                ("with_memory", "#1a73e8", "With corrections memory")):
+        pts = [(r["step"], r["edits"]) for r in rows if r["mode"] == mode]
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], marker="o", color=colour, label=label)
+    ax.set_xlabel("Meeting number (in order)")
+    ax.set_ylabel("Edits needed (items deleted + added)")
+    ax.set_title("Does the agent learn from corrections?")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="meetnotes")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name in ("eval", "curve"):
+        s = sub.add_parser(name)
+        s.add_argument("--ami", default="data/ami")
+        s.add_argument("--n", type=int, default=10)
+        s.add_argument("--model", default="qwen2.5:7b")
+        s.add_argument("--host", default="http://localhost:11434")
+        s.add_argument("--match", choices=["token", "embed"], default="token")
+        s.add_argument("--out", default="results")
+        s.add_argument("--mock", action="store_true", help="no model; tests the pipeline")
+        if name == "eval":
+            s.add_argument("--abstain", action="store_true", help="drop items without a found quote")
+    args = p.parse_args(argv)
+    {"eval": cmd_eval, "curve": cmd_curve}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

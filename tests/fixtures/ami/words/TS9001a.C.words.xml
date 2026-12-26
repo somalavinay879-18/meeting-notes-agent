@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001a.C.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001a.C.words0" starttime="9.00" endtime="9.25">Rechargeable</w>
+  <w nite:id="TS9001a.C.words1" starttime="9.30" endtime="9.55">is</w>
+  <vocalsound nite:id="TS9001a.C.v1" starttime="9.30" endtime="9.30" type="laugh"/>
+  <w nite:id="TS9001a.C.words2" starttime="9.60" endtime="9.85">more</w>
+  <w nite:id="TS9001a.C.words3" starttime="9.90" endtime="10.15">expensive</w>
+  <w nite:id="TS9001a.C.words4" starttime="10.20" endtime="10.45" punc="true">,</w>
+  <w nite:id="TS9001a.C.words5" starttime="10.50" endtime="10.75">but</w>
+  <w nite:id="TS9001a.C.words6" starttime="10.80" endtime="11.05">users</w>
+  <w nite:id="TS9001a.C.words7" starttime="11.10" endtime="11.35">lose</w>
+  <w nite:id="TS9001a.C.words8" starttime="11.40" endtime="11.65">the</w>
+  <w nite:id="TS9001a.C.words9" starttime="11.70" endtime="11.95">old</w>
+  <w nite:id="TS9001a.C.words10" starttime="12.00" endtime="12.25">batteries</w>
+  <w nite:id="TS9001a.C.words11" starttime="12.30" endtime="12.55" punc="true">.</w>
+</nite:root>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001b.B.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001b.B.words0" starttime="15.00" endtime="15.25">I</w>
+  <w nite:id="TS9001b.B.words1" starttime="15.30" endtime="15.55">will</w>
+  <vocalsound nite:id="TS9001b.B.v1" starttime="15.30" endtime="15.30" type="laugh"/>
+  <w nite:id="TS9001b.B.words2" starttime="15.60" endtime="15.85">draw</w>
+  <w nite:id="TS9001b.B.words3" starttime="15.90" endtime="16.15">the</w>
+  <w nite:id="TS9001b.B.words4" starttime="16.20" endtime="16.45">yellow</w>
+  <w nite:id="TS9001b.B.words5" starttime="16.50" endtime="16.75">prototype</w>
+  <w nite:id="TS9001b.B.words6" starttime="16.80" endtime="17.05">and</w>
+  <w nite:id="TS9001b.B.words7" starttime="17.10" endtime="17.35">send</w>
+  <w nite:id="TS9001b.B.words8" starttime="17.40" endtime="17.65">it</w>
+  <w nite:id="TS9001b.B.words9" starttime="17.70" endtime="17.95">to</w>
+  <w nite:id="TS9001b.B.words10" starttime="18.00" endtime="18.25">everyone</w>
+  <w nite:id="TS9001b.B.words11" starttime="18.30" endtime="18.55" punc="true">.</w>
+</nite:root>

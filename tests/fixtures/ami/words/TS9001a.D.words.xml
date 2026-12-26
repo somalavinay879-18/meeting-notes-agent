@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001a.D.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001a.D.words0" starttime="19.00" endtime="19.25">I'll</w>
+  <w nite:id="TS9001a.D.words1" starttime="19.30" endtime="19.55">check</w>
+  <vocalsound nite:id="TS9001a.D.v1" starttime="19.30" endtime="19.30" type="laugh"/>
+  <w nite:id="TS9001a.D.words2" starttime="19.60" endtime="19.85">the</w>
+  <w nite:id="TS9001a.D.words3" starttime="19.90" endtime="20.15">price</w>
+  <w nite:id="TS9001a.D.words4" starttime="20.20" endtime="20.45">of</w>
+  <w nite:id="TS9001a.D.words5" starttime="20.50" endtime="20.75">the</w>
+  <w nite:id="TS9001a.D.words6" starttime="20.80" endtime="21.05">docking</w>
+  <w nite:id="TS9001a.D.words7" starttime="21.10" endtime="21.35">station</w>
+  <w nite:id="TS9001a.D.words8" starttime="21.40" endtime="21.65">before</w>
+  <w nite:id="TS9001a.D.words9" starttime="21.70" endtime="21.95">next</w>
+  <w nite:id="TS9001a.D.words10" starttime="22.00" endtime="22.25">meeting</w>
+  <w nite:id="TS9001a.D.words11" starttime="22.30" endtime="22.55" punc="true">.</w>
+</nite:root>

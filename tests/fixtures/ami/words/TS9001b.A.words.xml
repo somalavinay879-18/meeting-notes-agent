@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001b.A.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001b.A.words0" starttime="0.00" endtime="0.25">Welcome</w>
+  <w nite:id="TS9001b.A.words1" starttime="0.30" endtime="0.55">back</w>
+  <vocalsound nite:id="TS9001b.A.v1" starttime="0.30" endtime="0.30" type="laugh"/>
+  <w nite:id="TS9001b.A.words2" starttime="0.60" endtime="0.85" punc="true">.</w>
+  <w nite:id="TS9001b.A.words3" starttime="0.90" endtime="1.15">Today</w>
+  <w nite:id="TS9001b.A.words4" starttime="1.20" endtime="1.45">is</w>
+  <w nite:id="TS9001b.A.words5" starttime="1.50" endtime="1.75">about</w>
+  <w nite:id="TS9001b.A.words6" starttime="1.80" endtime="2.05">the</w>
+  <w nite:id="TS9001b.A.words7" starttime="2.10" endtime="2.35">case</w>
+  <w nite:id="TS9001b.A.words8" starttime="2.40" endtime="2.65">material</w>
+  <w nite:id="TS9001b.A.words9" starttime="2.70" endtime="2.95" punc="true">.</w>
+  <w nite:id="TS9001b.A.words10" starttime="10.00" endtime="10.25">So</w>
+  <w nite:id="TS9001b.A.words11" starttime="10.30" endtime="10.55">we</w>
+  <w nite:id="TS9001b.A.words12" starttime="10.60" endtime="10.85">agreed</w>
+  <w nite:id="TS9001b.A.words13" starttime="10.90" endtime="11.15">on</w>
+  <w nite:id="TS9001b.A.words14" starttime="11.20" endtime="11.45">a</w>
+  <w nite:id="TS9001b.A.words15" starttime="11.50" endtime="11.75">rubber</w>
+  <w nite:id="TS9001b.A.words16" starttime="11.80" endtime="12.05">case</w>
+  <w nite:id="TS9001b.A.words17" starttime="12.10" endtime="12.35">in</w>
+  <w nite:id="TS9001b.A.words18" starttime="12.40" endtime="12.65">yellow</w>
+  <w nite:id="TS9001b.A.words19" starttime="12.70" endtime="12.95">for</w>
+  <w nite:id="TS9001b.A.words20" starttime="13.00" endtime="13.25">the</w>
+  <w nite:id="TS9001b.A.words21" starttime="13.30" endtime="13.55">first</w>
+  <w nite:id="TS9001b.A.words22" starttime="13.60" endtime="13.85">prototype</w>
+  <w nite:id="TS9001b.A.words23" starttime="13.90" endtime="14.15" punc="true">.</w>
+</nite:root>

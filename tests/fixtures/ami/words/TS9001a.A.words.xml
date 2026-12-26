@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001a.A.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001a.A.words0" starttime="0.00" endtime="0.25">Okay</w>
+  <w nite:id="TS9001a.A.words1" starttime="0.30" endtime="0.55" punc="true">,</w>
+  <vocalsound nite:id="TS9001a.A.v1" starttime="0.30" endtime="0.30" type="laugh"/>
+  <w nite:id="TS9001a.A.words2" starttime="0.60" endtime="0.85">let's</w>
+  <w nite:id="TS9001a.A.words3" starttime="0.90" endtime="1.15">start</w>
+  <w nite:id="TS9001a.A.words4" starttime="1.20" endtime="1.45" punc="true">.</w>
+  <w nite:id="TS9001a.A.words5" starttime="1.50" endtime="1.75">Today</w>
+  <w nite:id="TS9001a.A.words6" starttime="1.80" endtime="2.05">we</w>
+  <w nite:id="TS9001a.A.words7" starttime="2.10" endtime="2.35">choose</w>
+  <w nite:id="TS9001a.A.words8" starttime="2.40" endtime="2.65">the</w>
+  <w nite:id="TS9001a.A.words9" starttime="2.70" endtime="2.95">remote</w>
+  <w nite:id="TS9001a.A.words10" starttime="3.00" endtime="3.25">control</w>
+  <w nite:id="TS9001a.A.words11" starttime="3.30" endtime="3.55">battery</w>
+  <w nite:id="TS9001a.A.words12" starttime="3.60" endtime="3.85" punc="true">.</w>
+  <w nite:id="TS9001a.A.words13" starttime="14.00" endtime="14.25">Alright</w>
+  <w nite:id="TS9001a.A.words14" starttime="14.30" endtime="14.55" punc="true">,</w>
+  <w nite:id="TS9001a.A.words15" starttime="14.60" endtime="14.85">we</w>
+  <w nite:id="TS9001a.A.words16" starttime="14.90" endtime="15.15">decided</w>
+  <w nite:id="TS9001a.A.words17" starttime="15.20" endtime="15.45">to</w>
+  <w nite:id="TS9001a.A.words18" starttime="15.50" endtime="15.75">use</w>
+  <w nite:id="TS9001a.A.words19" starttime="15.80" endtime="16.05">a</w>
+  <w nite:id="TS9001a.A.words20" starttime="16.10" endtime="16.35">rechargeable</w>
+  <w nite:id="TS9001a.A.words21" starttime="16.40" endtime="16.65">battery</w>
+  <w nite:id="TS9001a.A.words22" starttime="16.70" endtime="16.95">with</w>
+  <w nite:id="TS9001a.A.words23" starttime="17.00" endtime="17.25">a</w>
+  <w nite:id="TS9001a.A.words24" starttime="17.30" endtime="17.55">docking</w>
+  <w nite:id="TS9001a.A.words25" starttime="17.60" endtime="17.85">station</w>
+  <w nite:id="TS9001a.A.words26" starttime="17.90" endtime="18.15" punc="true">.</w>
+</nite:root>

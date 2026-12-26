@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nite:root nite:id="TS9001a.B.words" xmlns:nite="http://nite.sourceforge.net/">
+  <w nite:id="TS9001a.B.words0" starttime="4.00" endtime="4.25">I</w>
+  <w nite:id="TS9001a.B.words1" starttime="4.30" endtime="4.55">think</w>
+  <vocalsound nite:id="TS9001a.B.v1" starttime="4.30" endtime="4.30" type="laugh"/>
+  <w nite:id="TS9001a.B.words2" starttime="4.60" endtime="4.85">we</w>
+  <w nite:id="TS9001a.B.words3" starttime="4.90" endtime="5.15">should</w>
+  <w nite:id="TS9001a.B.words4" starttime="5.20" endtime="5.45">go</w>
+  <w nite:id="TS9001a.B.words5" starttime="5.50" endtime="5.75">with</w>
+  <w nite:id="TS9001a.B.words6" starttime="5.80" endtime="6.05">a</w>
+  <w nite:id="TS9001a.B.words7" starttime="6.10" endtime="6.35">rechargeable</w>
+  <w nite:id="TS9001a.B.words8" starttime="6.40" endtime="6.65">battery</w>
+  <w nite:id="TS9001a.B.words9" starttime="6.70" endtime="6.95">and</w>
+  <w nite:id="TS9001a.B.words10" starttime="7.00" endtime="7.25">a</w>
+  <w nite:id="TS9001a.B.words11" starttime="7.30" endtime="7.55">docking</w>
+  <w nite:id="TS9001a.B.words12" starttime="7.60" endtime="7.85">station</w>
+  <w nite:id="TS9001a.B.words13" starttime="7.90" endtime="8.15" punc="true">.</w>
+  <w nite:id="TS9001a.B.words14" starttime="24.00" endtime="24.25">The</w>
+  <w nite:id="TS9001a.B.words15" starttime="24.30" endtime="24.55">problem</w>
+  <w nite:id="TS9001a.B.words16" starttime="24.60" endtime="24.85">is</w>
+  <w nite:id="TS9001a.B.words17" starttime="24.90" endtime="25.15">we</w>
+  <w nite:id="TS9001a.B.words18" starttime="25.20" endtime="25.45">don't</w>
+  <w nite:id="TS9001a.B.words19" starttime="25.50" endtime="25.75">know</w>
+  <w nite:id="TS9001a.B.words20" starttime="25.80" endtime="26.05">if</w>
+  <w nite:id="TS9001a.B.words21" starttime="26.10" endtime="26.35">the</w>
+  <w nite:id="TS9001a.B.words22" starttime="26.40" endtime="26.65">budget</w>
+  <w nite:id="TS9001a.B.words23" starttime="26.70" endtime="26.95">of</w>
+  <w nite:id="TS9001a.B.words24" starttime="27.00" endtime="27.25">twelve</w>
+  <w nite:id="TS9001a.B.words25" starttime="27.30" endtime="27.55">euros</w>
+  <w nite:id="TS9001a.B.words26" starttime="27.60" endtime="27.85">allows</w>
+  <w nite:id="TS9001a.B.words27" starttime="27.90" endtime="28.15">it</w>
+  <w nite:id="TS9001a.B.words28" starttime="28.20" endtime="28.45" punc="true">.</w>
+</nite:root>

@@ -1,0 +1,112 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from meetnotes.agent import generate_notes
+from meetnotes.ami import list_meetings, load_meeting
+from meetnotes.evaluate import Matcher, score, token_f1
+from meetnotes.grounding import check_notes, normalise, quote_in_transcript
+from meetnotes.llm import MockClient
+from meetnotes.memory import Memory
+from meetnotes.run import main
+from meetnotes.schema import Item, Notes, parse_json
+
+AMI = Path(__file__).parent / "fixtures" / "ami"
+
+
+# --- loading -------------------------------------------------------------
+
+def test_lists_only_meetings_with_summary():
+    assert list_meetings(AMI) == ["TS9001a", "TS9001b"]
+
+
+def test_transcript_orders_turns_and_joins_punctuation():
+    m = load_meeting(AMI, "TS9001a")
+    assert [t.speaker for t in m.turns] == ["A", "B", "C", "A", "D", "B"]
+    assert m.turns[0].text == "Okay, let's start. Today we choose the remote control battery."
+    assert m.transcript().splitlines()[4].startswith("[00:19] D: I'll check the price")
+
+
+def test_reference_maps_sections_to_categories():
+    ref = load_meeting(AMI, "TS9001a").reference
+    assert len(ref["decisions"]) == len(ref["action_items"]) == len(ref["open_points"]) == 1
+    assert "rechargeable" in ref["decisions"][0]
+
+
+# --- schema --------------------------------------------------------------
+
+def test_parse_json_tolerates_fences_and_text():
+    assert parse_json('Sure!\n```json\n{"decisions": []}\n```') == {"decisions": []}
+    with pytest.raises(ValueError):
+        parse_json("no json here")
+
+
+def test_notes_from_dict_skips_empty_and_accepts_strings():
+    n = Notes.from_dict({"decisions": ["Use rubber", {"text": ""}, {"text": "Yellow", "quote": "in yellow"}]})
+    assert [i.text for i in n.decisions] == ["Use rubber", "Yellow"]
+
+
+# --- grounding -----------------------------------------------------------
+
+def test_exact_and_fuzzy_quotes_found_invented_not():
+    words = normalise(load_meeting(AMI, "TS9001a").transcript())
+    assert quote_in_transcript("we decided to use a rechargeable battery", words)
+    assert quote_in_transcript("we decided to use rechargeable battery", words)  # one word dropped
+    assert not quote_in_transcript("we decided to use solar panels on the case", words)
+    assert not quote_in_transcript("battery", words)  # too short to count as evidence
+
+
+def test_speaker_prefix_in_quote_is_ignored():
+    words = normalise(load_meeting(AMI, "TS9001a").transcript())
+    assert quote_in_transcript("[00:19] D: I'll check the price of the docking station", words)
+
+
+def test_check_notes_flags_each_item():
+    m = load_meeting(AMI, "TS9001a")
+    notes = Notes(decisions=[Item("ok", quote="we decided to use a rechargeable battery"),
+                             Item("made up", quote="the CEO approved a solar version")])
+    check_notes(notes, m.transcript())
+    assert [i.grounded for i in notes.decisions] == [True, False]
+
+
+# --- evaluation ----------------------------------------------------------
+
+def test_token_f1_ignores_stopwords():
+    assert token_f1("It will be a rubber case", "rubber case") == 1.0
+    assert token_f1("rubber case", "solar battery") == 0.0
+
+
+def test_score_counts_edits():
+    ref = {"decisions": ["Use a yellow rubber case."], "action_items": ["Draw the prototype."], "open_points": []}
+    notes = Notes(decisions=[Item("Rubber case in yellow")], open_points=[Item("Lunch was late")])
+    row = score(notes, ref, Matcher("token"))
+    assert row["decisions_f1"] == 1.0
+    assert row["edits"] == 2  # delete "Lunch was late", add "Draw the prototype"
+
+
+# --- agent and memory ----------------------------------------------------
+
+def test_generate_notes_end_to_end_with_mock():
+    m = load_meeting(AMI, "TS9001a")
+    notes = generate_notes(MockClient(), m.transcript())
+    assert notes.outline and notes.decisions and notes.action_items and notes.open_points
+    assert all(i.grounded for _, i in notes.items())
+    assert notes.action_items[0].owner == "D"
+
+
+def test_memory_reaches_the_prompt_and_persists(tmp_path):
+    mem = Memory.load(tmp_path / "memory.json")
+    assert mem.prompt_block() == ""
+    mem.add_rule("Name owners by role")
+    mem.add_correction("TS9001a", {}, {"decisions": ["Rechargeable battery"]})
+    again = Memory.load(tmp_path / "memory.json")
+    block = again.prompt_block()
+    assert "Name owners by role" in block and "Rechargeable battery" in block
+
+
+def test_cli_curve_writes_results(tmp_path):
+    main(["curve", "--ami", str(AMI), "--mock", "--out", str(tmp_path)])
+    summary = json.loads((tmp_path / "curve_summary.json").read_text())
+    assert set(summary) == {"without_memory", "with_memory"}
+    assert (tmp_path / "curve.csv").read_text().count("\n") == 5  # header + 2 meetings x 2 modes
