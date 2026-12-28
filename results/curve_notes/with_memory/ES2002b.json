@@ -1,0 +1,65 @@
+{
+  "outline": [
+    "welcome and recap",
+    "new requirements",
+    "design features",
+    "target audience",
+    "technology options",
+    "power source"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will sell for 25 Euro.",
+      "quote": "B: It's about sixteen, seventeen pounds, I think. Yeah, okay.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will be sold on an international scale.",
+      "quote": "B: Okay, so fifteen to thirty five, look fairly young. You know, they have bit of expendable income to spend on this sort of thing.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The production costs cannot exceed 12.50 Euro.",
+      "quote": "B: Okay, right. Um one of the things that we have to decide on by the end of the meeting is who we're gonna be um who's our our target audience, our target market. Um, so if we want something that that looks good and is easy to use, but has y is fairly powerful product, whatever, who do we really want to aim that at? I mean",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The industrial designer will work on the working design of the remote.",
+      "quote": "B: Okay, right. Um, okay well I gotta kind of got five minutes to wrap up now. Um next thing we're doing is having lunch. Whoohoo. Um and then we're gonna have thirty minutes of working on the next stage. Um so I'll be putting the minutes of this uh this meeting into the project documents folder. Um so uh I guess just to just to confirm that we know what we're doing in the next well in the thirty minutes after lunch anyway, um for uh our Industrial Designer, you're gonna be thinking about the components concept.",
+      "owner": "A|B|C|D|team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The user interface designer will work on the technical functions of the remote.",
+      "quote": "B: Okay, right. Um, okay well I gotta kind of got five minutes to wrap up now. Um next thing we're doing is having lunch. Whoohoo. Um and then we're gonna have thirty minutes of working on the next stage. Um so I'll be putting the minutes of this uh this meeting into the project documents folder. Um so uh I guess just to just to confirm that we know what we're doing in the next well in the thirty minutes after lunch anyway, um for uh our User Interface Designer gonna be thinking about our user interface,",
+      "owner": "A|B|C|D|team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The marketing executive will work on what requirements the remote has to fulfill.",
+      "quote": "B: Okay, right. Um, okay well I gotta kind of got five minutes to wrap up now. Um next thing we're doing is having lunch. Whoohoo. Um and then we're gonna have thirty minutes of working on the next stage. Um so I'll be putting the minutes of this uh this meeting into the project documents folder. Um so uh I guess just to just to confirm that we know what we're doing in the next well in the thirty minutes after lunch anyway, um for uh our marketing you're gonna be thinking about trend watching.",
+      "owner": "A|B|C|D|team",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Whether the remote will be used exclusively for televisions.",
+      "quote": "D: Yeah. Okay. Where's the money, maybe.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

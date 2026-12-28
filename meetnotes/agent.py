@@ -22,15 +22,16 @@ List the main topics in the order they were discussed, at most 6, each under 8 w
 
 WRITE_SYSTEM = """You write meeting notes from a transcript. Return JSON only, in this shape:
 {"decisions":    [{"text": "...", "quote": "..."}],
- "action_items": [{"text": "...", "owner": "A|B|C|D|team", "due": "...", "quote": "..."}],
+ "action_items": [{"text": "...", "owner": "...", "due": "...", "quote": "..."}],
  "open_points":  [{"text": "...", "quote": "..."}]}
 Rules:
 - decisions: things the group agreed on. action_items: tasks someone will do after the meeting.
   open_points: problems or questions left unresolved.
 - text: one short sentence in plain English.
-- quote: copy 5 to 20 consecutive words EXACTLY from the transcript that support the item.
-  Do not include the "[mm:ss] A:" prefix. If you cannot find supporting words, leave the item out.
-- owner: the speaker letter who takes the task, or "team". due: as said in the meeting, else "".
+- quote: copy 5 to 20 consecutive words EXACTLY from the transcript that support THIS item.
+  Each item needs its own quote; never reuse a quote. Do not include the "[mm:ss] A:" prefix.
+  If you cannot find supporting words, leave the item out.
+- owner: the speaker letter (A, B, C or D) or role named for the task, or "team". due: as said, else "".
 - Do not invent anything that is not in the transcript."""
 
 

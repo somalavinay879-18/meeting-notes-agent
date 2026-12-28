@@ -80,10 +80,28 @@ def test_speaker_prefix_in_quote_is_ignored():
 
 def test_check_notes_flags_each_item():
     m = load_meeting(AMI, "TS9001a")
-    notes = Notes(decisions=[Item("ok", quote="we decided to use a rechargeable battery"),
+    notes = Notes(decisions=[Item("Rechargeable battery chosen", quote="we decided to use a rechargeable battery"),
                              Item("made up", quote="the CEO approved a solar version")])
     check_notes(notes, m.transcript())
     assert [i.grounded for i in notes.decisions] == [True, False]
+
+
+def test_real_but_unrelated_quote_is_not_grounded():
+    # Found on AMI ES2004a: one off-topic quote attached to every item passed an existence check.
+    m = load_meeting(AMI, "TS9001a")
+    notes = Notes(decisions=[
+        Item("The case will be yellow", quote="Today we choose the remote control battery"),  # no shared content
+        Item("Use a rechargeable battery", quote="we decided to use a rechargeable battery"),
+        Item("Docking station included", quote="we decided to use a rechargeable battery"),    # quote reused
+    ])
+    check_notes(notes, m.transcript())
+    assert [i.grounded for i in notes.decisions] == [False, True, False]
+
+
+def test_template_owner_is_dropped():
+    n = Notes.from_dict({"action_items": [{"text": "Draw it", "owner": "A|B|C|D|team"},
+                                          {"text": "Price it", "owner": "D"}]})
+    assert [i.owner for i in n.action_items] == ["", "D"]
 
 
 # --- evaluation ----------------------------------------------------------
@@ -119,7 +137,7 @@ def test_memory_reaches_the_prompt_and_persists(tmp_path):
     again = Memory.load(tmp_path / "memory.json")
     block = again.prompt_block()
     assert "Name owners by role" in block and "Rechargeable battery" in block
-    assert "word for word from THIS transcript" in block  # examples never relax the quote rule
+    assert "word for word" in block and "Never reuse their" in block  # examples never relax the quote rule
 
 
 def test_cli_curve_writes_results(tmp_path):

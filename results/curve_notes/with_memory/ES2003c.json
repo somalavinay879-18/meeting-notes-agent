@@ -1,0 +1,65 @@
+{
+  "outline": [
+    "requirements overview",
+    "components design",
+    "user interface concept",
+    "materials and design",
+    "programming and compatibility",
+    "next steps"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will be double curved and made of rubber.",
+      "quote": "The case uh le that's what I wrote first of all, could be plastic our plastic. Uh but later on we found out that um it can be rubber as well, or titanium or even wood. So uh we decide what it's gonna be. Probably plastic. Uh we need the infra-red transmitter. Get that off the shelf. Uh joystick we'll probably if we're gonna use it, um could be plastic w or rubber even as well.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will have an LCD display.",
+      "quote": "Um I mean that sounds like quite a good requirement to me. Um conventional battery would seem to make sense. Um I'm not sure if there's any cost differences between single and double curved and I'm I don't know about anybody else, but plastic or rubber as a traditional form of casing would seem to be a good way forward?.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will have a joystick and two function buttons.",
+      "quote": "Um so uh we're gonna have to have uh key a number keypad anyway for the amount of channels these days. You wouldn't want to just have to scroll through all the channels to get to the one you want. You wanna enter just the number of it, if you know it. So um I reckon we're gonna have to have a number keypad anyway. Do you think?",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The team will decide on the menu structure and programming.",
+      "quote": "Um mm. How uh how uh how you want say the um the the menu structure for flicking through channels if you've got lots of channels. That sort of thing.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Whether to include a USB interface for programming.",
+      "quote": "The the idea was that maybe it could connect up for um allowing a software interface on the P_C_ for a larger programming due to the fact that we've gone for such a nice, easy minimal design, normally. Um.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "How to incorporate the company logo into the design.",
+      "quote": "Okay, this just to give us a rough idea of what we're meant to be doing for the next stage. I'm pretty sure that you got that anyway. This is the conceptual one. Um.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "How to make the remote control more user-friendly for international users.",
+      "quote": "It would make sense to. I would say to. Um and we'd better be careful about the time as well. We've already had the five minute warning, so. Um. I would say yeah.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

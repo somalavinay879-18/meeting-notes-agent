@@ -43,10 +43,16 @@ class Notes:
                 getattr(notes, cat).append(Item(
                     text=str(raw["text"]).strip(),
                     quote=str(raw.get("quote", "") or "").strip(),
-                    owner=str(raw.get("owner", "") or "").strip(),
+                    owner=_clean_owner(raw.get("owner", "")),
                     due=str(raw.get("due", "") or "").strip(),
                 ))
         return notes
+
+
+def _clean_owner(value) -> str:
+    """Keep a real owner; drop template text the model copied, like "A|B|C|D|team"."""
+    v = str(value or "").strip()
+    return "" if "|" in v else v
 
 
 def parse_json(text: str) -> dict:

@@ -1,0 +1,107 @@
+{
+  "outline": [
+    "desktop file location",
+    "previous meeting minutes",
+    "remote control design",
+    "voice recognition",
+    "joystick and LCD",
+    "remote loss prevention"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will only control the television.",
+      "quote": "Remote control should only be used for the T_V_. Um due for uh time to market and possibly also cost issues.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Teletext is outdated and will not be supported.",
+      "quote": "Teletext has become outdated due to the populat popularity of the internet.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will have a joystick and an LCD screen.",
+      "quote": "So we have the three birds, we have the design, that we have the the fancy bit, right, the voice recognition's fancy, it's cool, it's different, it's radical, so, and then we have an extra bit I don't remember",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will be designed to be user-friendly and have minimal buttons.",
+      "quote": "My own view is that we should definitely be going for a user focused design.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will be designed to be easy to find if lost.",
+      "quote": "Um, I don't know if it's a gimmick or not, but have any of you ever seen those odd little key rings where if you whistle, it will beep and you tell you where it is.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The industrial designer will work on the components concept.",
+      "quote": "",
+      "owner": "D",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "The user interface designer will work on the user interface.",
+      "quote": "",
+      "owner": "A",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "The marketing expert will work on the slogan and company branding.",
+      "quote": "In fact we might like to put a slogan on, and um possibly the two R_s to signify the company. Rather than real reaction.",
+      "owner": "C",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "How to categorize the functions on the remote.",
+      "quote": "How to categorize the functions on the remote.",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "How to implement the categorization of functions in the design of the remote.",
+      "quote": "How to implement the categorization of functions in the design of the remote.",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "Defining a target demographic.",
+      "quote": "Defining a target demographic.",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "Whether to include speech recognition as a feature in the remote.",
+      "quote": "The voice recognition thing is cool. And uh voice recognition, the software, open source software exist already.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "How to incorporate more advanced functions into the remote while keeping the design and usability of the remote simple.",
+      "quote": "However, oh, because the voice recognition software exists already, there's no need to spend money on research and development, but this does mean the need for microphones in the in the remote control, which is an unusual feature in my opinion.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

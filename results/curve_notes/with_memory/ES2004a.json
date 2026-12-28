@@ -1,0 +1,72 @@
+{
+  "outline": [
+    "Lighting setup",
+    "Introduction and agenda",
+    "Functional design",
+    "Conceptual design",
+    "Detailed design",
+    "Price discussion"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will feature an LCD.",
+      "quote": "Okay, I see it as one thing it's very supportive. It's your best friend and your you can talk to a dog, it can be your best friend, it doesn't discriminate between you, based on what you are. Second it's loyal and third thing it's got intuition. dogs can som sometimes can make out between a thief and a person so basically these are the three unique features I think belong to a dog. Thank you.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The case for the remote will be single curved.",
+      "quote": "Okay, I see it as one thing it's very supportive. It's your best friend and your you can talk to a dog, it can be your best friend, it doesn't discriminate between you, based on what you are. Second it's loyal and third thing it's got intuition. dogs can som sometimes can make out between a thief and a person so basically these are the three unique features I think belong to a dog. Thank you.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will be made of plastic instead of rubber.",
+      "quote": "Okay, I see it as one thing it's very supportive. It's your best friend and your you can talk to a dog, it can be your best friend, it doesn't discriminate between you, based on what you are. Second it's loyal and third thing it's got intuition. dogs can som sometimes can make out between a thief and a person so basically these are the three unique features I think belong to a dog. Thank you.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will be yellow.",
+      "quote": "Okay, I see it as one thing it's very supportive. It's your best friend and your you can talk to a dog, it can be your best friend, it doesn't discriminate between you, based on what you are. Second it's loyal and third thing it's got intuition. dogs can som sometimes can make out between a thief and a person so basically these are the three unique features I think belong to a dog. Thank you.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The industrial designer and user interface designer will work on a prototype.",
+      "quote": "",
+      "owner": "A|B|C|D|team",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "The marketing expert will work on a product evaluation.",
+      "quote": "",
+      "owner": "A|B|C|D|team",
+      "due": "",
+      "grounded": false
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Having a feature on the remote which allows the user to use a computer to program the remote according to the television model he owns.",
+      "quote": "Okay, I see it as one thing it's very supportive. It's your best friend and your you can talk to a dog, it can be your best friend, it doesn't discriminate between you, based on what you are. Second it's loyal and third thing it's got intuition. dogs can som sometimes can make out between a thief and a person so basically these are the three unique features I think belong to a dog. Thank you.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Where to place the company slogan on the remote.",
+      "quote": "Okay, I see it as one thing it's very supportive. It's your best friend and your you can talk to a dog, it can be your best friend, it doesn't discriminate between you, based on what you are. Second it's loyal and third thing it's got intuition. dogs can som sometimes can make out between a thief and a person so basically these are the three unique features I think belong to a dog. Thank you.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

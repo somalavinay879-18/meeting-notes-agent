@@ -1,0 +1,79 @@
+{
+  "outline": [
+    "welcome and recap",
+    "new requirements",
+    "design features",
+    "target audience",
+    "technology options",
+    "power source"
+  ],
+  "decisions": [
+    {
+      "text": "Target the product at the 15 to 35 age bracket.",
+      "quote": "So um are we all happy about the idea of um aiming the product at um the fifteen to thirty five bracket?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Include basic functions like on/off, channel up/down, and volume up/down.",
+      "quote": "Um on off, up and down channels, up and down volume and uh skip to a channel.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Consider speech recognition as an optional feature.",
+      "quote": "Do you think maybe we need like further advances in that kind of area until it's worthwhile incorporating it though?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Categorize controls into three buckets: audio, video, and device.",
+      "quote": "Another thing that you were saying about categorising the controls? Um maybe I could suggest we we break them down into three simple categories.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "Think about the components concept for the Industrial Designer.",
+      "quote": "Um for uh our Industrial Designer, you're gonna be thinking about the components concept.",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Think about the user interface for the User Interface Designer.",
+      "quote": "Um User Interface Designer gonna be thinking about our user interface,",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Think about trends for the Marketing team.",
+      "quote": "Marketing you're gonna be thinking about trend watching.",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Discuss the power source options, including rechargeable batteries.",
+      "quote": "Um is it worth considering like having like a charging unit as opposed to just regular batteries?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Decide on the transmission method for the remote control.",
+      "quote": "Um are we gonna restrict ourselves to using the traditional technologies of infra-red thing?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

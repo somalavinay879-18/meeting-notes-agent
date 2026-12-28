@@ -6,7 +6,13 @@ import re
 from .schema import Notes
 
 MIN_QUOTE_WORDS = 3
+MAX_QUOTE_WORDS = 40   # a whole paragraph is not evidence for one item
 FUZZY_THRESHOLD = 0.8  # share of quote words found in order in one window of the transcript
+
+STOP = set("""a an the and or but of to in on at for with by from is are was were be been it this that
+they them their we our you your he she his her i me my so as about will would should could can do did does
+also then than there here which who what when how not no yes um uh okay ok just like going gonna get got
+have has had think thing things one some all any very really maybe mean know well right yeah""".split())
 
 
 def normalise(text: str) -> list[str]:
@@ -40,10 +46,34 @@ def quote_in_transcript(quote: str, transcript_words: list[str]) -> bool:
     return False
 
 
+def _stems(text: str) -> set[str]:
+    return {w.rstrip("s") for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 2}
+
+
+def quote_supports(text: str, quote: str) -> bool:
+    """The quote must share at least one content word with the item it is meant to support.
+
+    Catches a real but unrelated quote attached to an item (found in testing: the model
+    reused one long off-topic quote for every item, and an existence check passed it).
+    """
+    return bool(_stems(text) & _stems(quote))
+
+
 def check_notes(notes: Notes, transcript: str) -> Notes:
+    """An item is grounded when its quote is in the transcript, is short enough to be
+    evidence, shares content with the item, and is not already used by another item."""
     words = normalise(transcript)
+    used: set[str] = set()
     for _, item in notes.items():
-        item.grounded = quote_in_transcript(item.quote, words)
+        q = " ".join(normalise(item.quote))
+        item.grounded = (
+            quote_in_transcript(item.quote, words)
+            and len(q.split()) <= MAX_QUOTE_WORDS
+            and quote_supports(item.text, item.quote)
+            and q not in used
+        )
+        if item.grounded:
+            used.add(q)
     return notes
 
 

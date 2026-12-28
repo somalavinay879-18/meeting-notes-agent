@@ -1,0 +1,44 @@
+{
+  "outline": [
+    "Introductions",
+    "Whiteboard Drawing",
+    "Project Finance",
+    "Remote Control Ideas",
+    "User Interface Design",
+    "Meeting Closure"
+  ],
+  "decisions": [
+    {
+      "text": "Decide on basic functionality and user interface.",
+      "quote": "we'll have to try and decide on some of the basic functionality, um, how the user interface might work, that'll be a key aspect especially if the idea of um some kind of macros facility because you have to program it, you have to have a lot of response back, or at least some kind.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "Design a remote control with ergonomic and biomorphic shape.",
+      "quote": "The other key feature that uh that would be a good idea built into it is t is is to make something you know fairly sort of ergonomic, something that just fits fits as comfortably as possible into the hand. But of course, uh al al also allows for the possibility of a more sort of slightly unconventional or attractive uh sha shape for it overall.",
+      "owner": "A|team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Consider adding a stick or control pad for navigation.",
+      "quote": "Well when you're talking about gaming and stuff, do you think they should have some sort of stick on it, rather than buttons? Like uh control pads, you know of games, but or is that a bit ridiculous?",
+      "owner": "D|team",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Explore the idea of a remote control that can control multiple units in an integrated fashion.",
+      "quote": "Would the the idea something along the lines of, one on button would turn on say the video recorder, the T_V_, maybe the sound system as well, all in one go, is that kind of",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

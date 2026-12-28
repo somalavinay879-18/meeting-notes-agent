@@ -55,6 +55,7 @@ class Memory:
             parts.append(
                 "Notes the user approved after editing earlier meetings. Match their level of detail, "
                 "wording and length (the content of each new meeting is different):\n" + "\n".join(shown)
-                + "\nThese examples show STYLE only. Every item you write must still have a quote copied "
-                "word for word from THIS transcript; leave out any item you cannot support with a quote.")
+                + "\nThese examples come from OTHER meetings and show STYLE only. Never reuse their "
+                "decisions, tasks or facts. Every item you write must come from THIS transcript, with "
+                "its own quote copied word for word; leave out any item you cannot support with a quote.")
         return "\n\n".join(parts)

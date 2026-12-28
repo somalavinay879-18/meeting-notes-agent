@@ -22,6 +22,7 @@ from pathlib import Path
 from .agent import generate_notes
 from .ami import list_meetings, load_meeting
 from .evaluate import Matcher, score
+from .grounding import drop_ungrounded
 from .llm import MockClient, OllamaClient
 from .memory import Memory
 
@@ -33,10 +34,18 @@ def make_client(args):
 def run_one(client, meeting, matcher, memory=None, abstain=False):
     before = len(client.calls)
     print(f"{meeting.meeting_id}: {len(meeting.turns)} turns", flush=True)
-    notes = generate_notes(client, meeting.transcript(), memory, abstain=abstain,
+    notes = generate_notes(client, meeting.transcript(), memory,
                            log=lambda msg: print(msg, flush=True))
+    items = [i for _, i in notes.items()]
+    grounded_before = round(sum(bool(i.grounded) for i in items) / len(items), 3) if items else None
+    dropped = 0
+    if abstain:
+        dropped = sum(not i.grounded for i in items)
+        notes = drop_ungrounded(notes)
     calls = client.calls[before:]
     row = {"meeting": meeting.meeting_id, **score(notes, meeting.reference, matcher)}
+    row["grounded_rate"] = grounded_before  # share of generated items that were supported
+    row["dropped_unsupported"] = dropped
     row["seconds"] = round(sum(c["seconds"] for c in calls), 1)
     row["prompt_tokens"] = sum(c["prompt_tokens"] for c in calls)
     row["output_tokens"] = sum(c["output_tokens"] for c in calls)
@@ -113,7 +122,7 @@ def cmd_curve(args):
         client = make_client(args)
         memory = Memory() if mode == "with_memory" else None
         for step, meeting in enumerate(meetings, start=1):
-            notes, row = safe_run(client, meeting, matcher, memory)
+            notes, row = safe_run(client, meeting, matcher, memory, abstain=args.abstain)
             if row is None:
                 continue
             rows.append({"mode": mode, "step": step, **row})
@@ -177,8 +186,7 @@ def main(argv=None):
         s.add_argument("--mock", action="store_true", help="no model; tests the pipeline")
         s.add_argument("--max-chars", type=int, default=40000,
                        help="leave out longer transcripts (0 = keep all); long ones can exhaust memory on a laptop")
-        if name == "eval":
-            s.add_argument("--abstain", action="store_true", help="drop items without a found quote")
+        s.add_argument("--abstain", action="store_true", help="drop items without a supporting quote")
     args = p.parse_args(argv)
     {"eval": cmd_eval, "curve": cmd_curve}[args.cmd](args)
 

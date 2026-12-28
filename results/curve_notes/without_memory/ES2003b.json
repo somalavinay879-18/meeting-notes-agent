@@ -1,0 +1,65 @@
+{
+  "outline": [
+    "desktop file location",
+    "previous meeting minutes",
+    "remote control design",
+    "voice recognition",
+    "joystick and LCD",
+    "remote loss prevention"
+  ],
+  "decisions": [
+    {
+      "text": "Decided to go for a small joystick for changing channels and a button for menu navigation.",
+      "quote": "we're gonna go for a small joystick that would operate say changing channels, up and down, and then, what, another button that would say that it's now being used to manoeuvre round the L_C_D_.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "User Interface Designer to design the remote control with a small joystick and LCD.",
+      "quote": "I'm responsible for working design, uh, this is basically the inside going on of the the uh remote control.",
+      "owner": "D",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Marketing Expert to gather user feedback on the minimalist approach.",
+      "quote": "you want the stuff. If, yeah if you could maybe as well see what people think about the idea of this minimalist approach that we've taken, where of a joystick to control the very basic functions, and then the idea of manipulating it like you would a mobile.",
+      "owner": "A|C",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Team to consider incorporating the slogan and company logo into the remote design.",
+      "quote": "In fact we might like to put a slogan on, and um possibly the two R's to signify the company. Rather than real reaction.",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Need to consider the cost and feasibility of voice recognition technology.",
+      "quote": "However I've got a couple of worries about that. The power required, um and the ability to the cost, it seems like for uh an embedded system, this could cause us issues.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Need to decide on the target audience for the remote control.",
+      "quote": "You know, you know what I'm saying, like, for whom is this intended? Everybody?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Need to decide on the power source for the remote control.",
+      "quote": "getting the external power source, yep, that's quite true. Um, and something that we can can easily be adopted at the last minute as well I'd say. The electronics could be s either placed externally or internally, makes no difference to the final product of the actual remote control, so that's good.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

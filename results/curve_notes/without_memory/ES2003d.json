@@ -1,0 +1,58 @@
+{
+  "outline": [
+    "Design Components",
+    "Prototype Ergonomics",
+    "Cost Constraints",
+    "User Interface",
+    "Fashion Criteria",
+    "Market Evaluation"
+  ],
+  "decisions": [
+    {
+      "text": "Keep the LCD display despite the cost.",
+      "quote": "It's about what really separates us, despite the cost it's gonna incur.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Use a single curved design with articulation.",
+      "quote": "Maybe even slight well oh yeah, pretty much point two Euros, I'd say. So we'll leave that one for now. we'll just have",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "Evaluate the prototype based on the criteria.",
+      "quote": "Right. Yeah I've got a if you load up my evaluation document.",
+      "owner": "C|team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Consider producing mock-ups of both versions for market testing.",
+      "quote": "Actually I want th one thing I would say I mean something that could perhaps be part of the product mm the um m product testing market research process would be to uh produce mock-ups of both versions and see just how much of a difference the over going over-budget um m would make to sales.",
+      "owner": "A|team",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Decide on the color of the remote control.",
+      "quote": "Okay, the the yellow banana like thing is I think is okay.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Determine the target market for the remote control.",
+      "quote": "Well, it depends who your who's what the target people are, like you'd say maybe the fashion conscious women would be going, oh look at that, 's cool, it looks like a it's yellow, looks like a banana, it's cool it's gotta look good in the sitting room.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

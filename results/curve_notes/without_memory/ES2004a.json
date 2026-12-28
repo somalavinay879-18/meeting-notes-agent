@@ -1,0 +1,58 @@
+{
+  "outline": [
+    "Lighting setup",
+    "Introduction and agenda",
+    "Functional design",
+    "Conceptual design",
+    "Detailed design",
+    "Price discussion"
+  ],
+  "decisions": [
+    {
+      "text": "Use an LCD display with menus.",
+      "quote": "With menus, yeah, yeah. Yeah.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Consider a flip-top design for a larger screen.",
+      "quote": "The other thing is, just ch chucking into mobile phone f design features again, it could have a flip top remote control so that when you flip over the top, your screen is you can have a bigger screen in the the flip over.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "Discuss design features for the older generation.",
+      "quote": "What about kind of a dual function? In that you've got the basic buttons just for your play, volume, programme things and also and then a menu to go into with obvious pictures, obvious symbols and that's where you control recording and things like that.",
+      "owner": "team",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Research the cost implications of a flip-top design.",
+      "quote": "But it might it might save a b bit of space, it's i instead of looking bulky, it might look small. But it might have its cost implications.",
+      "owner": "D",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "How to make the product appealing to the older generation.",
+      "quote": "That's another issue how we tackle that.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "How much of a good screen can be achieved for the price.",
+      "quote": "Yeah, I don't I don't know how for twenty fi, or twelve Euros fifty how much of a excellent screen you could get, you'd you'd have to sort of keep it down to a black and white L_C_D_ thing anyway, I'd assume.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

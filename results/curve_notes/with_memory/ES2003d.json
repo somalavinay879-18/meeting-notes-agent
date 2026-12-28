@@ -1,0 +1,44 @@
+{
+  "outline": [
+    "Design Components",
+    "Prototype Ergonomics",
+    "Cost Constraints",
+    "User Interface",
+    "Fashion Criteria",
+    "Market Evaluation"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will have a single curved design with articulation.",
+      "quote": "Single curved with articulation?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will be yellow.",
+      "quote": "Yellow.",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The industrial designer and user interface designer will work on a prototype.",
+      "quote": "",
+      "owner": "team",
+      "due": "",
+      "grounded": false
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Whether to include a voice recognition feature on the remote.",
+      "quote": "Sample speaker? What is a sample speaker? Is that somewhat similar to what we want?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

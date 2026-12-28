@@ -1,0 +1,107 @@
+{
+  "outline": [
+    "requirements overview",
+    "components design",
+    "user interface concept",
+    "materials and design",
+    "programming and compatibility",
+    "next steps"
+  ],
+  "decisions": [
+    {
+      "text": "Use a double curved design for the remote control.",
+      "quote": "Looks like we're pretty much decided on some kind of flexible rubber. Though I'd have to say depending on how flexible it is, we might need to have some kind of inner frame.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Use a large number of standard components, such as a lithium-ion battery.",
+      "quote": "Looks like we going for a double curved design. Um I don't know what cost implications there are in that. Um, looks like we're pretty much decided on some kind of flexible rubber.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Use a rubber material for the remote control, specifically a spongy type.",
+      "quote": "The uh rubber material is the type of stress ball material, not just normal rubber. Forgot to say that.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Make the remote control yellow to incorporate the company logo color.",
+      "quote": "Yeah, we won't add that functionality. However, one interesting point is, I don't know how serious you were there, but we if we take some of the ideas why don't we make the damn thing yellow to incorporate the des the colour of the logo?",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Make the remote control programmable and possibly connect it to a PC via USB.",
+      "quote": "The the idea was that maybe it could connect up for um allowing a software interface on the P_C_ for a larger programming due to the fact that we've gone for such a nice, easy minimal design, normally, but for programming it to use your T_V_, you might hook it up to the P_C_. I I'm not sure, but I'm thinking maybe that the additional cost of the U_S_B_ might be prohibitive. We don't know unless it would make sense to.",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    }
+  ],
+  "action_items": [
+    {
+      "text": "A will work on the physical layout of the remote control.",
+      "quote": "Um well I I think other than ge getting a sort of more aesthetically pleasing form for it, um mo most of the sort of layout design decisions are are made, I would say.",
+      "owner": "A",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "B will write up a report for the next meeting.",
+      "quote": "So um do I think we've got an idea of where we need to go for the next meeting, would you say?",
+      "owner": "B",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "C will research the target audience for the remote control.",
+      "quote": "At this stage we still have no no target audience or",
+      "owner": "C",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "D will prepare a presentation on the components design.",
+      "quote": "D: Uh I have a presentation I just saved it in the uh the folder.",
+      "owner": "D",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "Discuss the cost implications of the double curved design.",
+      "quote": "",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "Decide on the cost and practicality of using a spongy material.",
+      "quote": "",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "Determine the cost and feasibility of using a USB interface.",
+      "quote": "",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    },
+    {
+      "text": "Clarify the target audience for the remote control.",
+      "quote": "",
+      "owner": "",
+      "due": "",
+      "grounded": false
+    }
+  ]
+}
