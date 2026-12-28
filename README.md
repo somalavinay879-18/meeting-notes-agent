@@ -38,7 +38,7 @@ The tests use two small synthetic meetings in the same file format (`tests/fixtu
 | Metric | Meaning |
 |---|---|
 | Precision / recall / F1 | Generated items matched to human-summary items of the same category (content-word overlap, or embeddings with `--match embed`) |
-| Grounded rate | Share of items whose quote is found in the transcript |
+| Grounded rate | Share of items backed by their quote: the quote is in the transcript, at most 60 words, used once, and shares a content word with the item, or an LLM verifier confirms it as a paraphrase |
 | Edits | Items a user would delete (no match) plus items they would add (missed) |
 | Seconds, tokens | Cost per meeting, from Ollama's own counters |
 
@@ -46,15 +46,30 @@ The tests use two small synthetic meetings in the same file format (`tests/fixtu
 
 ## Results
 
-*Fill in after running on AMI (model, number of meetings, date).*
+qwen2.5:7b via Ollama on a MacBook, 7 AMI scenario meetings (ES2002a–b, ES2003a–d, ES2004a), December 2026. Meetings over 40,000 characters were left out to fit laptop memory. All runs are in `results/run1`–`run3`.
 
-| Setting | Precision | Recall | F1 | Grounded | Edits / meeting | s / meeting |
-|---|---|---|---|---|---|---|
-| qwen2.5:7b, no memory | | | | | | |
-| qwen2.5:7b, with memory | | | | | | |
-| qwen2.5:7b, abstain | | | | | | |
+**Key finding: learning from corrections lowered the edits needed, but a strict grounding check showed it also made the notes less faithful to the meeting.**
 
-![Edits per meeting with and without memory](results/curve.png)
+| Run 2, no items dropped | Precision | Recall | F1 | Edits / meeting | Supported items* |
+|---|---|---|---|---|---|
+| Without memory | 0.35 | 0.31 | 0.31 | 11.4 | **69%** |
+| With memory | 0.50 | 0.31 | 0.37 | 9.6 (−16%) | **31%** |
+
+| Run 3, unsupported items dropped | Precision | Recall | F1 | Edits / meeting |
+|---|---|---|---|---|
+| Without memory | 0.46 | 0.12 | 0.17 | 9.6 |
+| With memory | 0.51 | 0.16 | 0.23 | 8.1 (−15%) |
+
+\* Re-checked with `python -m meetnotes.run recheck --verify` (two-step check). Run 3 used the earlier word-only check, so its notes were filtered more strictly.
+
+What the numbers show:
+
+1. **A simple grounding check is not enough.** Checking only that a quote exists in the transcript reported 95% of items as supported. The two-step check found 69%: some quotes were not in the transcript (changed by the model), others were real but about something else. One meeting (ES2004a) had the same off-topic quote attached to every item.
+2. **Learning from corrections helps style, but hurts grounding.** Shown approved notes from earlier meetings, the model wrote notes closer to what humans write (precision 0.35 → 0.50, 16% fewer edits), but often reused their content or quoted whole monologues: supported items fell from 69% to 31%.
+3. **With unsupported items dropped, memory still cut edits by 15%**, at the cost of recall: the strict filter also removes some correct items.
+4. **The LLM verifier is conservative:** of 12 items that failed the word check, it accepted 2 paraphrases (e.g. "transmission method" backed by "infra-red").
+
+![Edits per meeting with and without memory (run 2)](results/run2/curve.png)
 
 ## Run it
 
@@ -65,10 +80,12 @@ ollama pull qwen2.5:7b                       # local model
 
 python -m meetnotes.run eval  --n 10         # results/eval.csv, eval_summary.json, notes/*.json
 python -m meetnotes.run eval  --n 10 --abstain
-python -m meetnotes.run curve --n 12         # results/curve.csv, curve_summary.json, curve.png
+python -m meetnotes.run curve --n 7          # results/curve.csv, curve_summary.json, curve.png, curve_notes/
+python -m meetnotes.run curve --n 7 --abstain   # same, dropping unsupported items
+python -m meetnotes.run recheck --notes results/run2/curve_notes/with_memory --verify   # re-check saved notes
 streamlit run app.py                         # review screen
 
-python -m pytest -q                          # 23 tests, no model needed
+python -m pytest -q                          # 26 tests, no model needed
 python -m meetnotes.run curve --ami tests/fixtures/ami --mock   # pipeline smoke test
 ```
 
@@ -106,11 +123,13 @@ Set `MEETNOTES_MOCK=1` to try it without Ollama. The tests run the server throug
 ## Limitations
 
 - Matching against abstractive human summaries is approximate: a correct item worded differently can count as a miss. `--match embed` reduces this; a sample of matches should be checked by hand.
+- 7 meetings is a small sample; differences of one or two edits per meeting can be noise.
 - Corrections in the curve experiment are simulated, so the curve shows whether the agent adapts to a consistent style, not how real users edit.
 - Long meetings are cut at about 11k tokens; chunking by topic would remove that limit.
 - AMI meetings are role-played design meetings in English; results may differ for real project meetings or German.
 
 ## Next steps
 
+- Learn from corrections without copying content: show approved notes together with their own quotes, or learn only rules (wording, length, owners) instead of whole notes; then re-measure supported items.
 - Chunk long meetings by outline topic and merge the notes.
 - Compare a second local model and a hosted model on the same meetings.
