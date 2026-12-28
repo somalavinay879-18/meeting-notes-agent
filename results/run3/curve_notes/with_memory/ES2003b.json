@@ -1,0 +1,36 @@
+{
+  "outline": [
+    "desktop file location",
+    "previous meeting minutes",
+    "remote control design",
+    "voice recognition",
+    "joystick and LCD",
+    "remote loss prevention"
+  ],
+  "decisions": [
+    {
+      "text": "The remote control will only control the television.",
+      "quote": "Remote control should only be used for the T_V_.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote control will not have a macro facility.",
+      "quote": "Macro facility may now not be required. Um or at l its functionality would have been of limited use.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [],
+  "open_points": [
+    {
+      "text": "Whether to include speech recognition as a feature in the remote control.",
+      "quote": "The voice recognition thing is cool. And uh voice recognition, the software, open source software exist already.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

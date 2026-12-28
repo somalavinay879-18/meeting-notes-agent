@@ -1,0 +1,37 @@
+{
+  "outline": [
+    "requirements overview",
+    "components design",
+    "user interface concept",
+    "materials and design",
+    "programming and compatibility",
+    "next steps"
+  ],
+  "decisions": [
+    {
+      "text": "The remote control will use a double curved design.",
+      "quote": "Looks like we going for a double curved design.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "C will research the target audience and the cost of the USB interface.",
+      "quote": "The the idea was that maybe it could connect up for um allowing a software interface on the P_C_ for a larger programming due to the fact that we've gone for such a nice, easy minimal design, normally. Um.",
+      "owner": "C",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "The cost implications of the double curved design need to be determined.",
+      "quote": "I don't know what cost implications there are in that.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

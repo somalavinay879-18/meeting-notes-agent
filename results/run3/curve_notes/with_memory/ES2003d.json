@@ -1,0 +1,36 @@
+{
+  "outline": [
+    "Design Components",
+    "Prototype Ergonomics",
+    "Cost Constraints",
+    "User Interface",
+    "Fashion Criteria",
+    "Market Evaluation"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will have a joystick.",
+      "quote": "Okay. So The L_C_D_ basically is the big selling point of the remote.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The remote will have an LCD display.",
+      "quote": "If we remove the L_C_ display, we could save ourselves a fair amount.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [],
+  "open_points": [
+    {
+      "text": "Whether to include a locator feature on the remote.",
+      "quote": "It looks like we're gonna get rid of the whole loca locator thing.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

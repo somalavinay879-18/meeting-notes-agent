@@ -1,0 +1,21 @@
+{
+  "outline": [
+    "Lighting setup",
+    "Introduction and agenda",
+    "Functional design",
+    "Conceptual design",
+    "Detailed design",
+    "Price discussion"
+  ],
+  "decisions": [],
+  "action_items": [],
+  "open_points": [
+    {
+      "text": "Consider the design for the older generation.",
+      "quote": "What about the older generation? What about granny and grandads? Um, my grandad can answer his mobile phone, but he couldn't even dream of texting or something like that.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

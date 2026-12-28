@@ -1,0 +1,21 @@
+{
+  "outline": [
+    "requirements overview",
+    "components design",
+    "user interface concept",
+    "materials and design",
+    "programming and compatibility",
+    "next steps"
+  ],
+  "decisions": [
+    {
+      "text": "The remote will have a joystick and two function buttons.",
+      "quote": "Um so uh the joystick and two function buttons and the L_C_D_, just keep it paired down to the absolute minimum.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [],
+  "open_points": []
+}

@@ -1,0 +1,21 @@
+{
+  "outline": [
+    "Design Components",
+    "Prototype Ergonomics",
+    "Cost Constraints",
+    "User Interface",
+    "Fashion Criteria",
+    "Market Evaluation"
+  ],
+  "decisions": [
+    {
+      "text": "Keep the LCD display despite the cost.",
+      "quote": "It's about what really separates us, despite the cost it's gonna incur.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [],
+  "open_points": []
+}

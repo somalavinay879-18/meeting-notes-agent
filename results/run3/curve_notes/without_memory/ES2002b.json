@@ -1,0 +1,21 @@
+{
+  "outline": [
+    "welcome and recap",
+    "new requirements",
+    "design features",
+    "target audience",
+    "technology options",
+    "power source"
+  ],
+  "decisions": [
+    {
+      "text": "The remote control will be designed to be simple and easy to use.",
+      "quote": "Um, the company's decided that teletext is outdated because of how popular the internet is. Nobody uses teletext very much anymore, so we don't really need to consider that in the functionality of the of the remote control.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [],
+  "open_points": []
+}

@@ -1,0 +1,58 @@
+{
+  "outline": [
+    "Introductions",
+    "Project Overview",
+    "Brainstorming Favorite Animals",
+    "Finance Discussion",
+    "International Considerations",
+    "Design Aims"
+  ],
+  "decisions": [
+    {
+      "text": "The next meeting is in thirty minutes.",
+      "quote": "the next meeting's gonna be in thirty minutes. So that's about um about ten to twelve by my watch.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "The industrial designer will work on the actual working design of the remote control.",
+      "quote": "you're gonna be working on you know the actual working design of it so y you know what you're doing there.",
+      "owner": "industrial designer",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The user interface will focus on technical functions and requirements.",
+      "quote": "for user interface, technical functions, I guess that's you know like what we've been talking about, what it'll actually do.",
+      "owner": "user interface",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The marketing executive will think about what requirements the remote control has to fulfill.",
+      "quote": "and marketing executive, you'll be just thinking about what it actually what, you know, what requirements it has to has to fulfil and you'll all get instructions emailed to you, I guess.",
+      "owner": "marketing executive",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": [
+    {
+      "text": "The design may include features beyond the television.",
+      "quote": "are we at ma right now on the assumption that our television remote control may have features which go beyond the television? Or are we keeping sort of like a a design commitment to television features? I I don't know.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "The team needs more background information on the cost of production and how it compares to other products.",
+      "quote": "Do we have any other background information on like how that compares to other other",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ]
+}

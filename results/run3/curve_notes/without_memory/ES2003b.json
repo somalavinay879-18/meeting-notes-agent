@@ -1,0 +1,50 @@
+{
+  "outline": [
+    "desktop file location",
+    "previous meeting minutes",
+    "remote control design",
+    "voice recognition",
+    "joystick and LCD",
+    "remote loss prevention"
+  ],
+  "decisions": [
+    {
+      "text": "Voice recognition may not be worth pursuing.",
+      "quote": "So to the point in my opinion anyway that it might not be worth pursuing.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Remote control should only be used for the TV.",
+      "quote": "Remote control should only be used for the T_V_.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Joystick and LCD should be included in the remote control design.",
+      "quote": "So the joystick is just for differentness.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    },
+    {
+      "text": "Transmitter could be built into the television.",
+      "quote": "If we get a major television manufacturer to say y oh yeah we'll have that, save us the bother, then that's you know vast amounts of sales.",
+      "owner": "",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "action_items": [
+    {
+      "text": "Marketing Expert to present the frequency of how people use a remote control.",
+      "quote": "Well I can give you the frequency, what people what options people use most often, I guess that's gonna be important in the ts defining the the software side of the interface, right. You want the stuff.",
+      "owner": "Marketing Expert",
+      "due": "",
+      "grounded": true
+    }
+  ],
+  "open_points": []
+}
