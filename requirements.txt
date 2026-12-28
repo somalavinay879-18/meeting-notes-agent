@@ -3,5 +3,6 @@ pandas>=2.0
 streamlit>=1.35
 matplotlib>=3.8
 pytest>=8.0
+mcp>=1.2,<2
 # optional, for --match embed:
 # sentence-transformers>=3.0

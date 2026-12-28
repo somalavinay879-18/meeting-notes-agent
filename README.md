@@ -25,6 +25,7 @@ transcript ──► 1. Plan:  outline of topics in order
 | `meetnotes/evaluate.py` | Matches items to the human summary; precision, recall, F1, edits |
 | `meetnotes/run.py` | `eval` and `curve` experiments, CSV, JSON and chart output |
 | `app.py` | Review screen: quotes, keep/edit/add, approve |
+| `meetnotes/mcp_server.py` | MCP server, so any MCP client or agent can request notes and send back approvals |
 
 ## Data
 
@@ -67,9 +68,40 @@ python -m meetnotes.run eval  --n 10 --abstain
 python -m meetnotes.run curve --n 12         # results/curve.csv, curve_summary.json, curve.png
 streamlit run app.py                         # review screen
 
-python -m pytest -q                          # 13 tests, no model needed
+python -m pytest -q                          # 23 tests, no model needed
 python -m meetnotes.run curve --ami tests/fixtures/ami --mock   # pipeline smoke test
 ```
+
+## Use it from any agent (MCP)
+
+The agent runs as an [MCP](https://modelcontextprotocol.io) server, so Claude Desktop, Cursor or another agent can call it as tools:
+
+| Tool | What it does |
+|---|---|
+| `generate_meeting_notes` | Transcript → decisions, action items, open points, each with a source quote; unsupported items dropped |
+| `approve_notes` | Stores the notes a person approved, so later notes follow their style |
+| `add_rule` / `get_learned_style` | Standing rules and what the agent has learned |
+| `list_ami_meetings` / `get_ami_transcript` | Demo data from the AMI corpus |
+
+The server only proposes notes; a person approves them. Claude Desktop config (`claude_desktop_config.json`), with your own paths (`which python` shows the Python to use):
+
+```json
+{
+  "mcpServers": {
+    "meeting-notes": {
+      "command": "/path/to/python",
+      "args": ["-m", "meetnotes.mcp_server"],
+      "env": {
+        "PYTHONPATH": "/path/to/meeting-notes-agent",
+        "MEETNOTES_MEMORY": "/path/to/meeting-notes-agent/data/memory.json",
+        "MEETNOTES_AMI": "/path/to/meeting-notes-agent/data/ami"
+      }
+    }
+  }
+}
+```
+
+Set `MEETNOTES_MOCK=1` to try it without Ollama. The tests run the server through a real MCP client session.
 
 ## Limitations
 
@@ -81,5 +113,4 @@ python -m meetnotes.run curve --ami tests/fixtures/ami --mock   # pipeline smoke
 ## Next steps
 
 - Chunk long meetings by outline topic and merge the notes.
-- Expose the agent as an MCP server so other AI tools can request notes.
 - Compare a second local model and a hosted model on the same meetings.
