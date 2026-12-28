@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 
-from .grounding import check_notes, drop_ungrounded
+from .grounding import check_notes, drop_ungrounded, make_llm_verifier
 from .memory import Memory
 from .schema import Notes, parse_json
 
@@ -74,5 +74,5 @@ def generate_notes(client, transcript: str, memory: Memory | None = None, abstai
     log(f"  2/3 writing the notes ({len(outline)} topics)...")
     notes = write(client, transcript, outline, memory)
     log("  3/3 checking quotes against the transcript")
-    notes = check_notes(notes, transcript)
+    notes = check_notes(notes, transcript, verifier=make_llm_verifier(client))
     return drop_ungrounded(notes) if abstain else notes

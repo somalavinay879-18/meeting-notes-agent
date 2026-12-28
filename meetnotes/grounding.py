@@ -6,7 +6,7 @@ import re
 from .schema import Notes
 
 MIN_QUOTE_WORDS = 3
-MAX_QUOTE_WORDS = 40   # a whole paragraph is not evidence for one item
+MAX_QUOTE_WORDS = 60   # a whole monologue is not evidence for one item
 FUZZY_THRESHOLD = 0.8  # share of quote words found in order in one window of the transcript
 
 STOP = set("""a an the and or but of to in on at for with by from is are was were be been it this that
@@ -59,19 +59,49 @@ def quote_supports(text: str, quote: str) -> bool:
     return bool(_stems(text) & _stems(quote))
 
 
-def check_notes(notes: Notes, transcript: str) -> Notes:
-    """An item is grounded when its quote is in the transcript, is short enough to be
-    evidence, shares content with the item, and is not already used by another item."""
+VERIFY_SYSTEM = """You check meeting notes against evidence. Return JSON only: {"supported": true} or {"supported": false}.
+supported = true only if the quote, read on its own, clearly backs the note (a paraphrase is fine).
+If the quote is about something else or only loosely related, answer false."""
+
+
+def make_llm_verifier(client):
+    """Second-stage check: ask the model whether a quote supports a note (yes/no)."""
+    import json
+
+    def verify(text: str, quote: str) -> bool:
+        raw = client.chat(VERIFY_SYSTEM, f"Note: {text}\nQuote: {quote}")
+        try:
+            start, end = raw.find("{"), raw.rfind("}")
+            return bool(json.loads(raw[start:end + 1]).get("supported", False))
+        except (ValueError, json.JSONDecodeError):
+            return False
+    return verify
+
+
+def check_notes(notes: Notes, transcript: str, verifier=None) -> Notes:
+    """An item is grounded when its quote
+      1. is in the transcript (exact or fuzzy),
+      2. is not a whole monologue (<= MAX_QUOTE_WORDS),
+      3. is not already used by another item, and
+      4. supports the item: shares a content word with it, or, failing that,
+         the verifier (an LLM yes/no check) accepts it as a paraphrase.
+    Each item records how it passed or why it failed in `check`."""
     words = normalise(transcript)
     used: set[str] = set()
     for _, item in notes.items():
         q = " ".join(normalise(item.quote))
-        item.grounded = (
-            quote_in_transcript(item.quote, words)
-            and len(q.split()) <= MAX_QUOTE_WORDS
-            and quote_supports(item.text, item.quote)
-            and q not in used
-        )
+        if not quote_in_transcript(item.quote, words):
+            item.grounded, item.check = False, "quote not in transcript"
+        elif len(q.split()) > MAX_QUOTE_WORDS:
+            item.grounded, item.check = False, "quote too long"
+        elif q in used:
+            item.grounded, item.check = False, "quote reused"
+        elif quote_supports(item.text, item.quote):
+            item.grounded, item.check = True, "shared words"
+        elif verifier is not None and verifier(item.text, item.quote):
+            item.grounded, item.check = True, "verified paraphrase"
+        else:
+            item.grounded, item.check = False, "quote does not support item"
         if item.grounded:
             used.add(q)
     return notes

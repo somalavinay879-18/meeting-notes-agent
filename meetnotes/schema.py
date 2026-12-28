@@ -14,6 +14,7 @@ class Item:
     owner: str = ""          # action items only: speaker letter or "team"
     due: str = ""            # action items only: as said in the meeting, e.g. "next meeting"
     grounded: bool | None = None  # set by grounding.check_notes
+    check: str = ""               # how the item passed or why it failed
 
 
 @dataclass

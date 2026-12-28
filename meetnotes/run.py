@@ -172,6 +172,28 @@ def plot_curve(rows, path: Path):
     fig.savefig(path, dpi=150)
 
 
+def cmd_recheck(args):
+    """Re-check saved notes with the current grounding rules (no generation needed)."""
+    from collections import Counter
+    from .grounding import check_notes, make_llm_verifier
+    from .schema import Notes
+    verifier = make_llm_verifier(make_client(args)) if args.verify else None
+    reasons, rows = Counter(), []
+    for f in sorted(Path(args.notes).glob("*.json")):
+        meeting = load_meeting(Path(args.ami), f.stem)
+        notes = check_notes(Notes.from_dict(json.loads(f.read_text(encoding="utf-8"))),
+                            meeting.transcript(), verifier=verifier)
+        items = [i for _, i in notes.items()]
+        reasons.update(i.check for i in items)
+        rows.append((f.stem, sum(i.grounded for i in items), len(items)))
+        print(f"{f.stem}: {rows[-1][1]}/{rows[-1][2]} grounded", flush=True)
+    total = sum(r[2] for r in rows)
+    print(f"\nGrounded: {sum(r[1] for r in rows)}/{total} items "
+          f"({sum(r[1] for r in rows) / max(total, 1):.0%})" + ("  [with LLM verifier]" if args.verify else ""))
+    for reason, n in reasons.most_common():
+        print(f"  {reason:30s} {n}")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="meetnotes")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -187,8 +209,15 @@ def main(argv=None):
         s.add_argument("--max-chars", type=int, default=40000,
                        help="leave out longer transcripts (0 = keep all); long ones can exhaust memory on a laptop")
         s.add_argument("--abstain", action="store_true", help="drop items without a supporting quote")
+    r = sub.add_parser("recheck", help="re-check saved notes with the current grounding rules")
+    r.add_argument("--notes", required=True, help="folder of saved notes, e.g. results/run2/curve_notes/without_memory")
+    r.add_argument("--ami", default="data/ami")
+    r.add_argument("--verify", action="store_true", help="also ask the model about paraphrased quotes")
+    r.add_argument("--model", default="qwen2.5:7b")
+    r.add_argument("--host", default="http://localhost:11434")
+    r.add_argument("--mock", action="store_true")
     args = p.parse_args(argv)
-    {"eval": cmd_eval, "curve": cmd_curve}[args.cmd](args)
+    {"eval": cmd_eval, "curve": cmd_curve, "recheck": cmd_recheck}[args.cmd](args)
 
 
 if __name__ == "__main__":

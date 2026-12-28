@@ -98,6 +98,35 @@ def test_real_but_unrelated_quote_is_not_grounded():
     assert [i.grounded for i in notes.decisions] == [False, True, False]
 
 
+def test_paraphrase_passes_only_with_verifier_and_reason_is_recorded():
+    m = load_meeting(AMI, "TS9001b")
+    def notes():  # no shared content word between item and quote
+        return Notes(decisions=[Item("Yellow prototype housing chosen", quote="So we agreed on a rubber case in yellow")],
+                     open_points=[Item("Elderly comfort unclear", quote="I'm not sure the rubber feels good")])
+    plain = check_notes(notes(), m.transcript())
+    assert [i.check for _, i in plain.items()] == ["shared words", "quote does not support item"]
+    yes_for_agreed = lambda text, quote: "agreed" in quote
+    n = Notes(decisions=[Item("Prototype housing chosen", quote="So we agreed on a rubber case in yellow")])
+    checked = check_notes(n, m.transcript(), verifier=yes_for_agreed)
+    assert checked.decisions[0].grounded and checked.decisions[0].check == "verified paraphrase"
+
+
+def test_failure_reasons():
+    m = load_meeting(AMI, "TS9001a")
+    n = Notes(decisions=[Item("Solar power", quote="we will use solar panels on every remote"),
+                         Item("Rechargeable battery", quote="we decided to use a rechargeable battery"),
+                         Item("Battery again", quote="we decided to use a rechargeable battery")])
+    assert [i.check for _, i in check_notes(n, m.transcript()).items()] == [
+        "quote not in transcript", "shared words", "quote reused"]
+
+
+def test_recheck_command(tmp_path, capsys):
+    main(["eval", "--ami", str(AMI), "--mock", "--out", str(tmp_path)])
+    main(["recheck", "--notes", str(tmp_path / "notes"), "--ami", str(AMI), "--mock", "--verify"])
+    out = capsys.readouterr().out
+    assert "Grounded:" in out and "[with LLM verifier]" in out
+
+
 def test_template_owner_is_dropped():
     n = Notes.from_dict({"action_items": [{"text": "Draw it", "owner": "A|B|C|D|team"},
                                           {"text": "Price it", "owner": "D"}]})

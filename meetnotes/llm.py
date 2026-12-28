@@ -51,6 +51,8 @@ class MockClient:
 
     def chat(self, system: str, user: str) -> str:
         self.calls.append({"seconds": 0.0, "prompt_tokens": len(user) // 4, "output_tokens": 0})
+        if '"supported"' in system:  # verifier: accept only quotes that mention "agreed"
+            return json.dumps({"supported": "agreed" in user.lower()})
         lines = re.findall(r"^\[\d+:\d+\] ([A-Z]): (.+)$", user, flags=re.M)
         if '"outline"' in system and "decisions" not in system:
             return json.dumps({"outline": [text[:40] for _, text in lines[:3]]})
